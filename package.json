@@ -1,21 +1,22 @@
 {
-  "name": "financyou",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "jest --runInBand",
-    "test:watch": "jest --watch"
-  },
-  "dependencies": {
-    "next": "16.5.3",
-    "pg": "^8.13.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "jest": "^29.7.0"
-  }
+	"name": "financyou",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"test": "jest --runInBand",
+		"test:watch": "jest --watch"
+	},
+	"dependencies": {
+		"next": "16.5.3",
+		"pg": "^8.13.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"jest": "^29.7.0",
+		"prettier": "3.10.3"
+	}
 }
