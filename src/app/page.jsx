@@ -1,5 +1,5 @@
-import HomePage from "./_components/HomePage/HomePage";
+import HomePage from './_components/HomePage/HomePage';
 
 export default function Page() {
-  return <HomePage />;
+	return <HomePage />;
 }
