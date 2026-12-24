@@ -1,22 +1,23 @@
-CREATE TABLE tipo (
+-- Up Migration
+CREATE TABLE IF NOT EXISTS tipo (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL
 );
 
-CREATE TABLE categoria (
+CREATE TABLE IF NOT EXISTS categoria (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL,
   importancia INTEGER NOT NULL CHECK (importancia BETWEEN 1 AND 5),
   tipo_id INTEGER NOT NULL REFERENCES tipo(id)
 );
 
-CREATE TABLE fonte_renda (
+CREATE TABLE IF NOT EXISTS fonte_renda (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL,
   valor_medio DOUBLE PRECISION NOT NULL
 );
 
-CREATE TABLE renda (
+CREATE TABLE IF NOT EXISTS renda (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL,
   data DATE NOT NULL,
@@ -25,12 +26,12 @@ CREATE TABLE renda (
   fonte_renda_id INTEGER NOT NULL REFERENCES fonte_renda(id)
 );
 
-CREATE TABLE forma_pagamento (
+CREATE TABLE IF NOT EXISTS forma_pagamento (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL
 );
 
-CREATE TABLE gasto_previsto (
+CREATE TABLE IF NOT EXISTS gasto_previsto (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL,
   motivo TEXT NOT NULL,
@@ -47,7 +48,7 @@ CREATE TABLE gasto_previsto (
   finalizado BOOLEAN NOT NULL
 );
 
-CREATE TABLE gasto (
+CREATE TABLE IF NOT EXISTS gasto (
   id SERIAL PRIMARY KEY,
   nome TEXT NOT NULL,
   motivo TEXT NOT NULL,
@@ -59,3 +60,12 @@ CREATE TABLE gasto (
   gasto_previsto_id INTEGER REFERENCES gasto_previsto(id),
   renda_id INTEGER NOT NULL REFERENCES renda(id)
 );
+
+-- Down Migration
+DROP TABLE IF EXISTS gasto;
+DROP TABLE IF EXISTS gasto_previsto;
+DROP TABLE IF EXISTS renda;
+DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS fonte_renda;
+DROP TABLE IF EXISTS forma_pagamento;
+DROP TABLE IF EXISTS tipo;
