@@ -1,0 +1,9 @@
+{
+	"name": "@financyou/domain",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./entities": "./src/entities/definitions.js"
+	}
+}

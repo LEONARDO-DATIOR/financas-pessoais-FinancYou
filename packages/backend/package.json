@@ -1,0 +1,14 @@
+{
+	"name": "@financyou/backend",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./application/*": "./src/application/*.js",
+		"./infrastructure/*": "./src/infrastructure/*.js"
+	},
+	"dependencies": {
+		"@financyou/domain": "*",
+		"pg": "^8.13.1"
+	}
+}

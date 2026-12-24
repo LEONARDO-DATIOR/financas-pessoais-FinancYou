@@ -2,18 +2,18 @@
 	"name": "financyou",
 	"version": "1.0.0",
 	"private": true,
+	"workspaces": [
+		"apps/frontend",
+		"packages/api-contract",
+		"packages/backend",
+		"packages/domain"
+	],
 	"scripts": {
-		"dev": "next dev",
-		"build": "next build",
-		"start": "next start",
+		"dev": "npm run dev --workspace @financyou/frontend",
+		"build": "npm run build --workspace @financyou/frontend",
+		"start": "npm run start --workspace @financyou/frontend",
 		"test": "jest --runInBand",
 		"test:watch": "jest --watch"
-	},
-	"dependencies": {
-		"next": "16.5.3",
-		"pg": "^8.13.1",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"jest": "^29.7.0",
