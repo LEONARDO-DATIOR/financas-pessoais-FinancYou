@@ -3,20 +3,39 @@
 	"version": "1.0.0",
 	"private": true,
 	"workspaces": [
-		"apps/frontend",
 		"packages/api-contract",
 		"packages/backend",
 		"packages/domain"
 	],
 	"scripts": {
-		"dev": "npm run dev --workspace @financyou/frontend",
-		"build": "npm run build --workspace @financyou/frontend",
-		"start": "npm run start --workspace @financyou/frontend",
+		"dev": "next dev",
+		"dev:all": "npm run wait-for-postgres && npm run dev",
+		"build": "next build",
+		"start": "next start",
+		"wait-for-postgres": "node --env-file=.env scripts/wait-for-postgres.js",
+		"migrate": "npm run wait-for-postgres && node-pg-migrate up -m packages/backend/migrations",
+		"db:up": "npm run services:up && npm run migrate",
+		"db:down": "docker compose down -v",
+		"db:reset": "docker compose down -v && npm run db:up",
+		"services:up": "docker compose up -d",
+		"services:down": "docker compose down",
 		"test": "jest --runInBand",
 		"test:watch": "jest --watch"
 	},
+	"dependencies": {
+		"@financyou/backend": "*",
+		"@financyou/domain": "*",
+		"dotenv": "^18.0.10",
+		"next": "16.5.3",
+		"node-pg-migrate": "^7.9.1",
+		"pg": "^8.13.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
 	"devDependencies": {
+		"@types/react": "19.3.4",
 		"jest": "^29.7.0",
-		"prettier": "3.10.3"
+		"prettier": "3.10.3",
+		"typescript": "7.1.2"
 	}
 }

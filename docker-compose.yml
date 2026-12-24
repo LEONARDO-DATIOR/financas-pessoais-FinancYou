@@ -9,7 +9,6 @@ services:
             - '${POSTGRES_PORT:-5432}:5432'
         volumes:
             - financyou_data:/var/lib/postgresql/data
-            - ./packages/backend/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
         healthcheck:
             test: ['CMD-SHELL', 'pg_isready -U financyou -d financyou']
             interval: 5s
