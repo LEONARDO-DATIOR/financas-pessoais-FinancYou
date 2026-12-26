@@ -1,5 +1,5 @@
-import { EntityList } from "@/presentation/components/EntityList/EntityList";
+import { EntityList } from '@/components/EntityList/EntityList';
 
 export default function GastoPrevistoPage() {
-  return <EntityList entity="gasto-previsto" />;
+	return <EntityList entity="gasto-previsto" />;
 }

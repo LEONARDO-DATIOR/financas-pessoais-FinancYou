@@ -1,9 +1,9 @@
-const baseUrl = process.env.TEST_BASE_URL || "http://localhost:3000";
+const baseUrl = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
-describe("GET /api/gasto", () => {
-  it("retorna HTTP 200", async () => {
-    const response = await fetch(`${baseUrl}/api/gasto`);
+describe('GET /api/gasto', () => {
+	it('retorna HTTP 200', async () => {
+		const response = await fetch(`${baseUrl}/api/gasto`);
 
-    expect(response.status).toBe(200);
-  });
+		expect(response.status).toBe(200);
+	});
 });

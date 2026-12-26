@@ -1,5 +1,5 @@
-import { EntityList } from "@/presentation/components/EntityList/EntityList";
+import { EntityList } from '@/components/EntityList/EntityList';
 
 export default function RendaPage() {
-  return <EntityList entity="renda" />;
+	return <EntityList entity="renda" />;
 }

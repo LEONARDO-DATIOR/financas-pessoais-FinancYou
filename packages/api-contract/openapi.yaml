@@ -1,0 +1,345 @@
+openapi: 3.1.0
+info:
+    title: FinancYou API
+    version: 1.0.0
+    description: API REST usada pelo aplicativo FinancYou.
+paths:
+    /api/{entity}:
+        parameters:
+            - $ref: '#/components/parameters/Entity'
+        get:
+            operationId: listEntities
+            summary: Lista registros de uma entidade
+            responses:
+                '200':
+                    description: Registros encontrados.
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/EntityRecord'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '500':
+                    $ref: '#/components/responses/InternalError'
+        post:
+            operationId: createEntity
+            summary: Cria um registro
+            description: O corpo deve corresponder à entidade informada no caminho.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EntityInput'
+            responses:
+                '200':
+                    description: Registro criado.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EntityRecord'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '500':
+                    $ref: '#/components/responses/InternalError'
+    /api/{entity}/{id}:
+        parameters:
+            - $ref: '#/components/parameters/Entity'
+            - $ref: '#/components/parameters/Id'
+        get:
+            operationId: getEntity
+            summary: Busca um registro pelo identificador
+            responses:
+                '200':
+                    description: Registro encontrado.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EntityRecord'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '500':
+                    $ref: '#/components/responses/InternalError'
+        put:
+            operationId: updateEntity
+            summary: Atualiza um registro
+            description: O corpo deve corresponder à entidade informada no caminho.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EntityInput'
+            responses:
+                '200':
+                    description: Registro atualizado.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EntityRecord'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '500':
+                    $ref: '#/components/responses/InternalError'
+        delete:
+            operationId: deleteEntity
+            summary: Exclui um registro
+            responses:
+                '204':
+                    description: Registro excluído.
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '500':
+                    $ref: '#/components/responses/InternalError'
+components:
+    parameters:
+        Entity:
+            name: entity
+            in: path
+            required: true
+            schema:
+                type: string
+                enum:
+                    - tipo
+                    - categoria
+                    - fonte-renda
+                    - renda
+                    - forma-pagamento
+                    - gasto-previsto
+                    - gasto
+        Id:
+            name: id
+            in: path
+            required: true
+            schema:
+                type: integer
+                minimum: 1
+    responses:
+        BadRequest:
+            description: Requisição inválida.
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ApiError'
+        NotFound:
+            description: Entidade ou registro não encontrado.
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ApiError'
+        InternalError:
+            description: Erro interno ao processar a requisição.
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ApiError'
+    schemas:
+        ApiError:
+            type: object
+            required:
+                - error
+            properties:
+                error:
+                    type: string
+        EntityInput:
+            anyOf:
+                - $ref: '#/components/schemas/TipoInput'
+                - $ref: '#/components/schemas/CategoriaInput'
+                - $ref: '#/components/schemas/FonteRendaInput'
+                - $ref: '#/components/schemas/RendaInput'
+                - $ref: '#/components/schemas/FormaPagamentoInput'
+                - $ref: '#/components/schemas/GastoPrevistoInput'
+                - $ref: '#/components/schemas/GastoInput'
+        EntityRecord:
+            anyOf:
+                - $ref: '#/components/schemas/Tipo'
+                - $ref: '#/components/schemas/Categoria'
+                - $ref: '#/components/schemas/FonteRenda'
+                - $ref: '#/components/schemas/Renda'
+                - $ref: '#/components/schemas/FormaPagamento'
+                - $ref: '#/components/schemas/GastoPrevisto'
+                - $ref: '#/components/schemas/Gasto'
+        TipoInput:
+            type: object
+            required: [nome]
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+        Tipo:
+            allOf:
+                - $ref: '#/components/schemas/TipoInput'
+                - $ref: '#/components/schemas/RecordId'
+        CategoriaInput:
+            type: object
+            required: [nome, importancia, tipo_id]
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+                importancia:
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                tipo_id:
+                    type: integer
+                    minimum: 1
+        Categoria:
+            allOf:
+                - $ref: '#/components/schemas/CategoriaInput'
+                - $ref: '#/components/schemas/RecordId'
+        FonteRendaInput:
+            type: object
+            required: [nome, valor_medio]
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+                valor_medio:
+                    type: number
+        FonteRenda:
+            allOf:
+                - $ref: '#/components/schemas/FonteRendaInput'
+                - $ref: '#/components/schemas/RecordId'
+        RendaInput:
+            type: object
+            required:
+                [nome, data, valor_recebido, valor_restante, fonte_renda_id]
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+                data:
+                    type: string
+                    format: date
+                valor_recebido:
+                    type: number
+                valor_restante:
+                    type: number
+                fonte_renda_id:
+                    type: integer
+                    minimum: 1
+        Renda:
+            allOf:
+                - $ref: '#/components/schemas/RendaInput'
+                - $ref: '#/components/schemas/RecordId'
+        FormaPagamentoInput:
+            type: object
+            required: [nome]
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+        FormaPagamento:
+            allOf:
+                - $ref: '#/components/schemas/FormaPagamentoInput'
+                - $ref: '#/components/schemas/RecordId'
+        GastoPrevistoInput:
+            type: object
+            required:
+                - nome
+                - motivo
+                - valor_total
+                - valor_pendente
+                - mensal
+                - valor_fixo
+                - parcelas_totais
+                - parcelas_pendentes
+                - valor_parcela
+                - dia_cobranca_mes
+                - forma_pagamento_id
+                - tipo_id
+                - finalizado
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+                motivo:
+                    type: string
+                    minLength: 1
+                valor_total:
+                    type: number
+                valor_pendente:
+                    type: number
+                mensal:
+                    type: boolean
+                valor_fixo:
+                    type: boolean
+                parcelas_totais:
+                    type: integer
+                parcelas_pendentes:
+                    type: integer
+                valor_parcela:
+                    type: number
+                dia_cobranca_mes:
+                    type: integer
+                forma_pagamento_id:
+                    type: integer
+                    minimum: 1
+                tipo_id:
+                    type: integer
+                    minimum: 1
+                finalizado:
+                    type: boolean
+        GastoPrevisto:
+            allOf:
+                - $ref: '#/components/schemas/GastoPrevistoInput'
+                - $ref: '#/components/schemas/RecordId'
+        GastoInput:
+            type: object
+            required:
+                - nome
+                - motivo
+                - data
+                - previsto
+                - forma_pagamento_id
+                - categoria_id
+                - valor
+                - renda_id
+            properties:
+                nome:
+                    type: string
+                    minLength: 1
+                motivo:
+                    type: string
+                    minLength: 1
+                data:
+                    type: string
+                    format: date
+                previsto:
+                    type: boolean
+                forma_pagamento_id:
+                    type: integer
+                    minimum: 1
+                categoria_id:
+                    type: integer
+                    minimum: 1
+                valor:
+                    type: number
+                gasto_previsto_id:
+                    type: [integer, 'null']
+                    minimum: 1
+                renda_id:
+                    type: integer
+                    minimum: 1
+        Gasto:
+            allOf:
+                - $ref: '#/components/schemas/GastoInput'
+                - $ref: '#/components/schemas/RecordId'
+        RecordId:
+            type: object
+            required: [id]
+            properties:
+                id:
+                    type: integer
+                    minimum: 1

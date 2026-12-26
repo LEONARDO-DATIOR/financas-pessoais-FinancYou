@@ -1,5 +1,5 @@
-import { EntityForm } from "@/presentation/components/EntityForm/EntityForm";
+import { EntityForm } from '@/components/EntityForm/EntityForm';
 
 export default function NovaFormaPagamentoPage() {
-  return <EntityForm entity="forma-pagamento" />;
+	return <EntityForm entity="forma-pagamento" />;
 }

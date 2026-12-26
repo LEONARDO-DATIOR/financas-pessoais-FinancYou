@@ -1,11 +1,11 @@
-const nextJest = require("next/jest");
+const nextJest = require('next/jest');
 
-const createJestConfig = nextJest({ dir: "./" });
+const createJestConfig = nextJest({ dir: '.' });
 
 module.exports = createJestConfig({
-  testEnvironment: "node",
-  testMatch: ["<rootDir>/test/integration/**/*.test.js"],
-  moduleNameMapper: {
-    "^@/(.*)$": "<rootDir>/src/$1"
-  }
+	testEnvironment: 'node',
+	testMatch: ['<rootDir>/test/integration/**/*.test.js'],
+	moduleNameMapper: {
+		'^@/(.*)$': '<rootDir>/src/$1'
+	}
 });
