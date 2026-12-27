@@ -16,24 +16,63 @@
 .caption {
 	color: #9fb3a7;
 	font-size: 10px;
+	font-weight: 700;
 	letter-spacing: 1.3px;
-	margin: 38px 0 12px;
+	margin: 0 0 8px 10px;
 }
 
 .nav {
+	display: grid;
+	gap: 24px;
+	margin-top: 38px;
+}
+
+.group {
 	display: grid;
 	gap: 5px;
 }
 
 .link {
+	align-items: center;
 	border-radius: 6px;
 	color: #e0e9e3;
+	display: flex;
 	font-size: 14px;
+	gap: 10px;
 	padding: 10px;
 }
 
 .link:hover {
 	background: #254637;
+	color: #fff;
+}
+
+.icon {
+	flex: 0 0 18px;
+	height: 18px;
+	width: 18px;
+}
+
+.typeGroup {
+	display: grid;
+	gap: 8px;
+}
+
+.iconLink {
+	align-items: center;
+	border: 1px solid #3a584a;
+	border-radius: 8px;
+	color: #dfeae3;
+	display: flex;
+	height: 42px;
+	justify-content: center;
+	margin-left: 10px;
+	width: 42px;
+}
+
+.iconLink:hover {
+	background: #254637;
+	border-color: #5d7d6d;
 	color: #fff;
 }
 
@@ -44,12 +83,22 @@
 		width: 100%;
 	}
 
-	.caption {
-		margin: 18px 0 8px;
+	.nav {
+		gap: 16px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 18px;
 	}
 
-	.nav {
-		display: flex;
-		flex-wrap: wrap;
+	.group,
+	.typeGroup {
+		min-width: 0;
+	}
+
+	.link {
+		padding: 8px;
+	}
+
+	.caption {
+		margin-left: 8px;
 	}
 }
