@@ -9,13 +9,6 @@
 	padding: 24px;
 }
 
-.formDescription {
-	color: #596b60;
-	font-size: 13px;
-	line-height: 1.5;
-	margin: 0;
-}
-
 .field {
 	color: #33453a;
 	display: grid;
@@ -39,6 +32,19 @@
 	background: #f0f3f1;
 	color: #78877e;
 	cursor: not-allowed;
+}
+
+.field input:focus,
+.field select:focus {
+	border-color: #23734e;
+	outline: 2px solid #23734e22;
+}
+
+.description {
+	color: #596b60;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 0;
 }
 
 .valueInputRow {
@@ -68,13 +74,7 @@
 	width: auto;
 }
 
-.field input:focus,
-.field select:focus {
-	border-color: #23734e;
-	outline: 2px solid #23734e22;
-}
-
-.formActions {
+.actions {
 	display: flex;
 	gap: 10px;
 	justify-content: flex-end;

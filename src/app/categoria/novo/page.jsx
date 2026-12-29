@@ -1,5 +1,5 @@
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { CreateForm } from '@/components/entities/categoria/CreateForm';
 
 export default function NovaCategoriaPage() {
-	return <EntityForm entity="categoria" />;
+	return <CreateForm />;
 }

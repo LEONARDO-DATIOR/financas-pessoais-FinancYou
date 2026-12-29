@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { FinanceLayout } from '@/components/FinanceLayout/FinanceLayout';
+import { FinanceLayout } from '@/components/shared/FinanceLayout/FinanceLayout';
 
 export const metadata = {
 	title: 'financyou | Controle financeiro',

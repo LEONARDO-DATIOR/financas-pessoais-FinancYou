@@ -1,5 +1,5 @@
-import { EntityList } from '@/components/EntityList/EntityList';
+import { List } from '@/components/entities/tipo/List';
 
 export default function TipoPage() {
-	return <EntityList entity="tipo" />;
+	return <List />;
 }

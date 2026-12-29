@@ -1,32 +1,28 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { entityDefinitions } from '@financyou/domain/entities';
-import styles from './EntityList.module.css';
-import commonStyles from '../shared/FinanceCommon.module.css';
+import Link from 'next/link';
+import commonStyles from '../../shared/FinanceCommon.module.css';
+import styles from '../../shared/Lists.module.css';
 
-function formatValue(value, field) {
+function showDate(value) {
 	if (value === null || value === undefined || value === '') return '—';
-	if (field.kind === 'boolean') return value ? 'Sim' : 'Não';
-	if (field.kind === 'date' && typeof value === 'string') {
-		return new Date(`${value.slice(0, 10)}T12:00:00`).toLocaleDateString(
-			'pt-BR'
-		);
-	}
-	if (field.kind === 'number') {
-		return new Intl.NumberFormat('pt-BR', {
-			style: 'currency',
-			currency: 'BRL'
-		}).format(Number(value));
-	}
-	return String(value);
+	return new Date(`${String(value).slice(0, 10)}T12:00:00`).toLocaleDateString(
+		'pt-BR'
+	);
 }
 
-export function EntityList({ entity }) {
-	const definition = entityDefinitions[entity];
+function showCurrency(value) {
+	if (value === null || value === undefined || value === '') return '—';
+	return new Intl.NumberFormat('pt-BR', {
+		style: 'currency',
+		currency: 'BRL'
+	}).format(Number(value));
+}
+
+export function List() {
 	const [records, setRecords] = useState([]);
-	const [relationNames, setRelationNames] = useState({});
+	const [fonteNames, setFonteNames] = useState({});
 	const [error, setError] = useState('');
 	const [loading, setLoading] = useState(true);
 
@@ -34,41 +30,24 @@ export function EntityList({ entity }) {
 		let active = true;
 		async function load() {
 			try {
-				const response = await fetch(`/api/${entity}`);
+				const response = await fetch('/api/renda');
 				if (!response.ok)
 					throw new Error('Não foi possível carregar os registros.');
 				const rows = await response.json();
-				const relations = Array.from(
-					new Set(
-						definition.fields.flatMap((field) =>
-							field.relation ? [field.relation] : []
-						)
-					)
-				);
-				const names = await Promise.all(
-					relations.map(async (relation) => {
-						const relationResponse = await fetch(
-							`/api/${relation}`
-						);
-						if (!relationResponse.ok)
-							throw new Error(
-								'Não foi possível carregar os relacionamentos.'
-							);
-						const relationRows = await relationResponse.json();
-						return [
-							relation,
-							Object.fromEntries(
-								relationRows.map((row) => [
-									row.id,
-									String(row.nome ?? row.id)
-								])
-							)
-						];
-					})
-				);
+				const fontesResponse = await fetch('/api/fonte-renda');
+				if (!fontesResponse.ok)
+					throw new Error('Não foi possível carregar os relacionamentos.');
+				const fontes = await fontesResponse.json();
 				if (active) {
 					setRecords(rows);
-					setRelationNames(Object.fromEntries(names));
+					setFonteNames(
+						Object.fromEntries(
+							fontes.map((fonte) => [
+								fonte.id,
+								String(fonte.nome ?? fonte.id)
+							])
+						)
+					);
 				}
 			} catch (reason) {
 				if (active)
@@ -85,13 +64,13 @@ export function EntityList({ entity }) {
 		return () => {
 			active = false;
 		};
-	}, [entity, definition.fields]);
+	}, []);
 
 	async function remove(id) {
 		if (!window.confirm('Deseja excluir este registro?')) return;
 		setError('');
 		try {
-			const response = await fetch(`/api/${entity}/${id}`, {
+			const response = await fetch(`/api/renda/${id}`, {
 				method: 'DELETE'
 			});
 			if (!response.ok) {
@@ -117,16 +96,14 @@ export function EntityList({ entity }) {
 			<header className={styles.heading}>
 				<div>
 					<p className={commonStyles.eyebrow}>CADASTROS</p>
-					<h1 className={commonStyles.pageTitle}>
-						{definition.label}
-					</h1>
+					<h1 className={commonStyles.pageTitle}>Rendas</h1>
 					<p className={commonStyles.subtitle}>
 						Gerencie seus registros financeiros.
 					</p>
 				</div>
 				<Link
 					className={commonStyles.primaryButton}
-					href={`/${entity}/novo`}
+					href="/renda/novo"
 				>
 					Novo cadastro
 				</Link>
@@ -147,40 +124,37 @@ export function EntityList({ entity }) {
 					<table className={styles.table}>
 						<thead>
 							<tr>
-								{definition.fields.map((field) => (
-									<th key={field.name}>{field.label}</th>
-								))}
+								<th>Nome</th>
+								<th>Data</th>
+								<th>Valor recebido</th>
+								<th>Valor restante</th>
+								<th>Fonte de renda</th>
 								<th aria-label="Ações" />
 							</tr>
 						</thead>
 						<tbody>
 							{records.map((record) => (
 								<tr key={record.id}>
-									{definition.fields.map((field) => {
-										const value = record[field.name];
-										const relation = field.relation;
-										const shown =
-											relation && value !== null
-												? (relationNames[relation]?.[
-														Number(value)
-													] ??
-													formatValue(value, field))
-												: formatValue(value, field);
-										return (
-											<td key={field.name}>{shown}</td>
-										);
-									})}
+									<td>{record.nome}</td>
+									<td>{showDate(record.data)}</td>
+									<td>{showCurrency(record.valor_recebido)}</td>
+									<td>{showCurrency(record.valor_restante)}</td>
+									<td>
+										{fonteNames[
+											Number(record.fonte_renda_id)
+										] ??
+											record.fonte_renda_id ??
+											'—'}
+									</td>
 									<td className={styles.actions}>
 										<Link
-											href={`/${entity}/${record.id}/editar`}
+											href={`/renda/${record.id}/editar`}
 										>
 											Editar
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() =>
-												void remove(record.id)
-											}
+											onClick={() => void remove(record.id)}
 											type="button"
 										>
 											Excluir

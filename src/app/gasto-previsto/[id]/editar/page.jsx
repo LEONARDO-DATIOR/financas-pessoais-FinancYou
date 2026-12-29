@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { UpdateForm } from '@/components/entities/gasto-previsto/UpdateForm';
 
 export default async function EditarGastoPrevistoPage({ params }) {
 	const { id } = await params;
 	if (!/^\d+$/.test(id)) notFound();
-	return <EntityForm entity="gasto-previsto" id={id} />;
+	return <UpdateForm id={id} />;
 }

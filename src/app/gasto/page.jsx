@@ -1,5 +1,5 @@
-import { EntityList } from '@/components/EntityList/EntityList';
+import { List } from '@/components/entities/gasto/List';
 
 export default function GastoPage() {
-	return <EntityList entity="gasto" />;
+	return <List />;
 }

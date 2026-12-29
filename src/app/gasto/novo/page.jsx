@@ -1,5 +1,5 @@
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { CreateForm } from '@/components/entities/gasto/CreateForm';
 
 export default function NovoGastoPage() {
-	return <EntityForm entity="gasto" />;
+	return <CreateForm />;
 }

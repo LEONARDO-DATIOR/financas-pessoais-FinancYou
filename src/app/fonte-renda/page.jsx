@@ -1,5 +1,5 @@
-import { EntityList } from '@/components/EntityList/EntityList';
+import { List } from '@/components/entities/fonte-renda/List';
 
 export default function FonteRendaPage() {
-	return <EntityList entity="fonte-renda" />;
+	return <List />;
 }

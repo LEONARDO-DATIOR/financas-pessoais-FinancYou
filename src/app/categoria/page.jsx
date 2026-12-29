@@ -1,5 +1,5 @@
-import { EntityList } from '@/components/EntityList/EntityList';
+import { List } from '@/components/entities/categoria/List';
 
 export default function CategoriaPage() {
-	return <EntityList entity="categoria" />;
+	return <List />;
 }

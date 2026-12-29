@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { UpdateForm } from '@/components/entities/renda/UpdateForm';
 
 export default async function EditarRendaPage({ params }) {
 	const { id } = await params;
 	if (!/^\d+$/.test(id)) notFound();
-	return <EntityForm entity="renda" id={id} />;
+	return <UpdateForm id={id} />;
 }

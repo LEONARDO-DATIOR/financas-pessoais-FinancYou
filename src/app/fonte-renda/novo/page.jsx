@@ -1,5 +1,5 @@
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { CreateForm } from '@/components/entities/fonte-renda/CreateForm';
 
 export default function NovaFonteRendaPage() {
-	return <EntityForm entity="fonte-renda" />;
+	return <CreateForm />;
 }

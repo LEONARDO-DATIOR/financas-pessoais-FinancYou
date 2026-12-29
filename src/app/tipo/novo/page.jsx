@@ -1,5 +1,5 @@
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { CreateForm } from '@/components/entities/tipo/CreateForm';
 
 export default function NovoTipoPage() {
-	return <EntityForm entity="tipo" />;
+	return <CreateForm />;
 }

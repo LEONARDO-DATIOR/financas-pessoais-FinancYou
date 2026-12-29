@@ -1,5 +1,5 @@
-import { EntityList } from '@/components/EntityList/EntityList';
+import { List } from '@/components/entities/forma-pagamento/List';
 
 export default function FormaPagamentoPage() {
-	return <EntityList entity="forma-pagamento" />;
+	return <List />;
 }

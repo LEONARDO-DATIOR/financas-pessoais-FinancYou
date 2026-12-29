@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { EntityForm } from '@/components/EntityForm/EntityForm';
+import { UpdateForm } from '@/components/entities/forma-pagamento/UpdateForm';
 
 export default async function EditarFormaPagamentoPage({ params }) {
 	const { id } = await params;
 	if (!/^\d+$/.test(id)) notFound();
-	return <EntityForm entity="forma-pagamento" id={id} />;
+	return <UpdateForm id={id} />;
 }

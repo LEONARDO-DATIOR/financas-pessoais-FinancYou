@@ -1,4 +1,4 @@
-import { FinanceNav } from '@/components/FinanceNav/FinanceNav';
+import { FinanceNav } from '../FinanceNav/FinanceNav';
 import styles from './FinanceLayout.module.css';
 
 export function FinanceLayout({ children }) {
