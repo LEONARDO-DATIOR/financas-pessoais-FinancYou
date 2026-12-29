@@ -1,4 +1,11 @@
-import { createCollectionHandlers } from '../../../src/app/api/entityHandlers.js';
+jest.mock('../../../src/app/api/_shared/entityService.js', () => ({
+	entityService: {
+		create: jest.fn(async (_entity, values) => values)
+	}
+}));
+
+import { POST } from '../../../src/app/api/gasto-previsto/route.js';
+import { entityService } from '../../../src/app/api/_shared/entityService.js';
 
 function request(body) {
 	return new Request('http://localhost/api/gasto-previsto', {
@@ -6,10 +13,6 @@ function request(body) {
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(body)
 	});
-}
-
-function createHandler(service = { create: async (_entity, values) => values }) {
-	return createCollectionHandlers('gasto-previsto', service);
 }
 
 function gastoPrevisto(body) {
@@ -27,10 +30,12 @@ function gastoPrevisto(body) {
 }
 
 describe('POST /api/gasto-previsto', () => {
+	beforeEach(() => {
+		entityService.create.mockClear();
+	});
+
 	it('calcula os valores pendentes e da parcela', async () => {
-		const response = await createHandler().POST(
-			request(gastoPrevisto({}))
-		);
+		const response = await POST(request(gastoPrevisto({})));
 
 		expect(response.status).toBe(200);
 		expect(await response.json()).toMatchObject({
@@ -42,10 +47,14 @@ describe('POST /api/gasto-previsto', () => {
 			motivo: null,
 			tipo_id: null
 		});
+		expect(entityService.create).toHaveBeenCalledWith(
+			'gasto-previsto',
+			expect.objectContaining({ valor_parcela: 40 })
+		);
 	});
 
 	it('calcula o total pelo valor manual da parcela', async () => {
-		const response = await createHandler().POST(
+		const response = await POST(
 			request(
 				gastoPrevisto({
 					nome: 'Notebook',
@@ -69,22 +78,18 @@ describe('POST /api/gasto-previsto', () => {
 		{ mensal: false, valor_fixo: false, valor_total: null },
 		{ valor_fixo: true, valor_total: null, valor_parcela: null }
 	])('exige o valor necessário para o modo selecionado', async (values) => {
-		const service = { create: jest.fn() };
-		const response = await createHandler(service).POST(
-			request(gastoPrevisto(values))
-		);
+		const response = await POST(request(gastoPrevisto(values)));
 
 		expect(response.status).toBe(400);
-		expect(service.create).not.toHaveBeenCalled();
+		expect(entityService.create).not.toHaveBeenCalled();
 	});
 
 	it.each([0, 32])('rejeita o dia de cobrança %s', async (day) => {
-		const service = { create: jest.fn() };
-		const response = await createHandler(service).POST(
+		const response = await POST(
 			request(gastoPrevisto({ dia_cobranca_mes: day }))
 		);
 
 		expect(response.status).toBe(400);
-		expect(service.create).not.toHaveBeenCalled();
+		expect(entityService.create).not.toHaveBeenCalled();
 	});
 });
