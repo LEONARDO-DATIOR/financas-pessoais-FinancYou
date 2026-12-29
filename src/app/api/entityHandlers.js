@@ -9,9 +9,9 @@ function isObject(value) {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function parseField(field, value) {
+function parseField(field, value, required = field.required) {
 	if (value === null || value === undefined || value === '') {
-		return field.required
+		return required
 			? { error: `O campo "${field.label}" é obrigatório.` }
 			: { value: null };
 	}
@@ -70,12 +70,52 @@ function parseField(field, value) {
 
 function validate(entity, input) {
 	if (!isObject(input)) return 'O corpo da requisição deve ser um objeto.';
+	const normalizedInput =
+		entity === 'gasto-previsto' && input.mensal === false
+			? {
+					...input,
+					valor_fixo: false,
+					parcelas_totais: 1,
+					valor_parcela: null
+				}
+			: input;
 	const values = {};
 	for (const field of entityDefinitions[entity].fields) {
-		const parsed = parseField(field, input[field.name]);
+		if (field.form === false) {
+			values[field.name] = null;
+			continue;
+		}
+		const required =
+			field.required ||
+			(field.requiredWhen &&
+				normalizedInput[field.requiredWhen.field] ===
+					field.requiredWhen.value);
+		const parsed = parseField(
+			field,
+			normalizedInput[field.name],
+			required
+		);
 		if ('error' in parsed) return parsed.error;
 		values[field.name] = parsed.value;
 	}
+
+	if (entity === 'renda') {
+		values.valor_restante = values.valor_recebido;
+	}
+
+	if (entity === 'gasto-previsto') {
+		const parcelas = values.mensal ? values.parcelas_totais : 1;
+		values.valor_fixo = values.mensal && values.valor_fixo;
+		values.parcelas_totais = parcelas;
+		if (values.valor_fixo) {
+			values.valor_total = values.valor_parcela * parcelas;
+		} else {
+			values.valor_parcela = values.valor_total / parcelas;
+		}
+		values.valor_pendente = values.valor_total;
+		values.parcelas_pendentes = parcelas;
+	}
+
 	return values;
 }
 

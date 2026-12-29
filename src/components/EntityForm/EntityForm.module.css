@@ -9,6 +9,13 @@
 	padding: 24px;
 }
 
+.formDescription {
+	color: #596b60;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 0;
+}
+
 .field {
 	color: #33453a;
 	display: grid;
@@ -26,6 +33,39 @@
 	min-height: 42px;
 	padding: 8px 10px;
 	width: 100%;
+}
+
+.field input:disabled {
+	background: #f0f3f1;
+	color: #78877e;
+	cursor: not-allowed;
+}
+
+.valueInputRow {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+}
+
+.valueInputRow > input {
+	flex: 1;
+	min-width: 0;
+}
+
+.inlineCheckbox {
+	align-items: center;
+	color: #33453a;
+	display: inline-flex;
+	flex-shrink: 0;
+	font-size: 12px;
+	gap: 6px;
+}
+
+.inlineCheckbox input {
+	accent-color: #23734e;
+	min-height: auto;
+	padding: 0;
+	width: auto;
 }
 
 .field input:focus,

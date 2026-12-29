@@ -200,21 +200,22 @@ components:
                 - $ref: '#/components/schemas/RecordId'
         FonteRendaInput:
             type: object
-            required: [nome, valor_medio]
+            required: [nome]
             properties:
                 nome:
                     type: string
                     minLength: 1
+                tempo:
+                    type: [string, 'null']
                 valor_medio:
-                    type: number
+                    type: [number, 'null']
         FonteRenda:
             allOf:
                 - $ref: '#/components/schemas/FonteRendaInput'
                 - $ref: '#/components/schemas/RecordId'
         RendaInput:
             type: object
-            required:
-                [nome, data, valor_recebido, valor_restante, fonte_renda_id]
+            required: [nome, data, valor_recebido, fonte_renda_id]
             properties:
                 nome:
                     type: string
@@ -224,15 +225,20 @@ components:
                     format: date
                 valor_recebido:
                     type: number
-                valor_restante:
-                    type: number
                 fonte_renda_id:
                     type: integer
                     minimum: 1
         Renda:
             allOf:
                 - $ref: '#/components/schemas/RendaInput'
-                - $ref: '#/components/schemas/RecordId'
+                - type: object
+                  required: [id, valor_restante]
+                  properties:
+                      id:
+                          type: integer
+                          minimum: 1
+                      valor_restante:
+                          type: number
         FormaPagamentoInput:
             type: object
             required: [nome]
@@ -248,58 +254,76 @@ components:
             type: object
             required:
                 - nome
-                - motivo
-                - valor_total
-                - valor_pendente
                 - mensal
                 - valor_fixo
-                - parcelas_totais
-                - parcelas_pendentes
-                - valor_parcela
                 - dia_cobranca_mes
                 - forma_pagamento_id
-                - tipo_id
                 - finalizado
             properties:
                 nome:
                     type: string
                     minLength: 1
                 motivo:
-                    type: string
-                    minLength: 1
+                    type: [string, 'null']
                 valor_total:
                     type: number
-                valor_pendente:
-                    type: number
+                    description: Obrigatório quando valor_fixo for false.
                 mensal:
                     type: boolean
                 valor_fixo:
                     type: boolean
                 parcelas_totais:
                     type: integer
-                parcelas_pendentes:
-                    type: integer
+                    minimum: 1
+                    description: Obrigatório quando mensal for true.
                 valor_parcela:
                     type: number
+                    description: Obrigatório quando valor_fixo for true.
                 dia_cobranca_mes:
                     type: integer
+                    minimum: 1
+                    maximum: 31
                 forma_pagamento_id:
                     type: integer
                     minimum: 1
                 tipo_id:
-                    type: integer
+                    type: [integer, 'null']
                     minimum: 1
                 finalizado:
                     type: boolean
         GastoPrevisto:
             allOf:
                 - $ref: '#/components/schemas/GastoPrevistoInput'
-                - $ref: '#/components/schemas/RecordId'
+                - type: object
+                  required:
+                      [
+                          id,
+                          valor_total,
+                          valor_pendente,
+                          mensal,
+                          valor_fixo,
+                          parcelas_totais,
+                          parcelas_pendentes,
+                          valor_parcela,
+                          dia_cobranca_mes,
+                          forma_pagamento_id,
+                          tipo_id,
+                          finalizado
+                      ]
+                  properties:
+                      id:
+                          type: integer
+                          minimum: 1
+                      valor_pendente:
+                          type: number
+                      parcelas_pendentes:
+                          type: integer
+                      motivo:
+                          type: [string, 'null']
         GastoInput:
             type: object
             required:
                 - nome
-                - motivo
                 - data
                 - previsto
                 - forma_pagamento_id
@@ -311,8 +335,7 @@ components:
                     type: string
                     minLength: 1
                 motivo:
-                    type: string
-                    minLength: 1
+                    type: [string, 'null']
                 data:
                     type: string
                     format: date
