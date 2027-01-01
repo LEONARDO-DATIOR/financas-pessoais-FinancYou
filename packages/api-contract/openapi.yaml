@@ -266,19 +266,20 @@ components:
                 motivo:
                     type: [string, 'null']
                 valor_total:
-                    type: number
-                    description: Obrigatório quando valor_fixo for false.
+                    type: [number, 'null']
+                    description: Obrigatório quando não há valor de parcela informado; em cobranças mensais sem fim, representa o valor mensal.
                 mensal:
                     type: boolean
                 valor_fixo:
                     type: boolean
+                    description: Indicador independente do valor informado para parcela.
                 parcelas_totais:
-                    type: integer
+                    type: [integer, 'null']
                     minimum: 1
-                    description: Obrigatório quando mensal for true.
+                    description: Obrigatório para definir um fim mensal; nulo representa cobrança sem fim definido.
                 valor_parcela:
-                    type: number
-                    description: Obrigatório quando valor_fixo for true.
+                    type: [number, 'null']
+                    description: Opcional; quando informado, define o valor da parcela.
                 dia_cobranca_mes:
                     type: integer
                     minimum: 1
@@ -317,7 +318,9 @@ components:
                       valor_pendente:
                           type: number
                       parcelas_pendentes:
-                          type: integer
+                          type: [integer, 'null']
+                      parcelas_totais:
+                          type: [integer, 'null']
                       motivo:
                           type: [string, 'null']
         GastoInput:

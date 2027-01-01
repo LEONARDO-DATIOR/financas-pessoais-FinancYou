@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import commonStyles from '../../shared/FinanceCommon.module.css';
 import styles from '../../shared/Forms.module.css';
+import { QuickCreateSelect } from '../../shared/QuickCreateSelect/QuickCreateSelect.jsx';
 
 export function UpdateForm({ id }) {
 	const [values, setValues] = useState({
@@ -12,6 +13,8 @@ export function UpdateForm({ id }) {
 		valor_total: '',
 		mensal: '',
 		valor_fixo: 'false',
+		informar_valor_parcela: false,
+		gasto_recorrente: false,
 		parcelas_totais: '1',
 		valor_parcela: '',
 		dia_cobranca_mes: '',
@@ -40,9 +43,10 @@ export function UpdateForm({ id }) {
 					motivo: record.motivo ?? '',
 					valor_total: String(record.valor_total ?? ''),
 					mensal: String(record.mensal),
-					valor_fixo: record.mensal
-						? String(record.valor_fixo)
-						: 'false',
+					valor_fixo: String(record.valor_fixo),
+					informar_valor_parcela: false,
+					gasto_recorrente:
+						record.mensal && record.parcelas_totais === null,
 					parcelas_totais: String(record.parcelas_totais ?? 1),
 					valor_parcela: String(record.valor_parcela ?? ''),
 					dia_cobranca_mes: String(record.dia_cobranca_mes ?? ''),
@@ -105,82 +109,60 @@ export function UpdateForm({ id }) {
 		setValues((current) => ({ ...current, [name]: value }));
 	}
 
-	function installmentCount(current) {
-		return current.mensal === 'true'
-			? Math.max(1, Number(current.parcelas_totais) || 1)
-			: 1;
+	function changeMonthly(value) {
+		setValues((current) => ({
+			...current,
+			mensal: value,
+			informar_valor_parcela: false,
+			gasto_recorrente: false,
+			parcelas_totais: '1',
+			valor_total:
+				value === 'true'
+					? current.valor_total
+					: displayedTotal(current),
+			valor_parcela: ''
+		}));
+	}
+
+	function changeInstallmentEntry(checked) {
+		setValues((current) => {
+			if (!checked)
+				return {
+					...current,
+					informar_valor_parcela: false,
+					valor_total: displayedTotal(current)
+				};
+
+			return {
+				...current,
+				informar_valor_parcela: true,
+				valor_parcela: displayedInstallment(current)
+			};
+		});
 	}
 
 	function displayedTotal(current) {
-		if (
-			current.mensal === 'true' &&
-			current.valor_fixo === 'true' &&
-			current.valor_parcela !== ''
-		) {
-			return String(
-				Number(current.valor_parcela) * installmentCount(current)
-			);
+		if (current.mensal === 'true' && current.informar_valor_parcela) {
+			if (current.valor_parcela === '') return '';
+			const count = current.gasto_recorrente
+				? 1
+				: Math.max(1, Number(current.parcelas_totais) || 1);
+			return String(Number(current.valor_parcela) * count);
 		}
 		return current.valor_total;
 	}
 
 	function displayedInstallment(current) {
-		if (
-			current.mensal === 'true' &&
-			current.valor_fixo !== 'true' &&
-			current.valor_total !== ''
-		) {
-			return String(
-				Number(current.valor_total) / installmentCount(current)
-			);
-		}
-		return current.valor_parcela;
-	}
+		if (current.mensal === 'true' && current.informar_valor_parcela)
+			return current.valor_parcela;
 
-	function changeMonthly(value) {
-		setValues((current) => {
-			if (value !== 'false')
-				return { ...current, mensal: value };
-			const total =
-				current.valor_fixo === 'true' &&
-				current.valor_parcela !== ''
-					? Number(current.valor_parcela) *
-						installmentCount(current)
-					: current.valor_total;
-			return {
-				...current,
-				mensal: value,
-				valor_fixo: 'false',
-				valor_total: String(total ?? ''),
-				parcelas_totais: '1',
-				valor_parcela: ''
-			};
-		});
-	}
-
-	function changeFixedInstallment(checked) {
-		setValues((current) => {
-			const count = installmentCount(current);
-			const wasFixed = current.valor_fixo === 'true';
-			const installment = wasFixed
-				? Number(current.valor_parcela)
-				: current.valor_total !== ''
-					? Number(current.valor_total) / count
-					: Number.NaN;
-			const hasInstallment =
-				Number.isFinite(installment) &&
-				(wasFixed || current.valor_total !== '');
-			return {
-				...current,
-				valor_fixo: checked ? 'true' : 'false',
-				valor_parcela:
-					checked && hasInstallment ? String(installment) : '',
-				valor_total:
-					!checked && hasInstallment
-						? String(installment * count)
-						: current.valor_total
-			};
-		});
+		const total = displayedTotal(current);
+		if (total === '') return '';
+		const count =
+			current.mensal === 'true' && !current.gasto_recorrente
+				? Math.max(1, Number(current.parcelas_totais) || 1)
+				: 1;
+		return String(Number(total) / count);
 	}
 
 	async function submit(event) {
@@ -188,6 +170,9 @@ export function UpdateForm({ id }) {
 		setError('');
 		setSaving(true);
 		const mensal = values.mensal === 'true';
+		const recurring = mensal && values.gasto_recorrente;
+		const enterInstallment =
+			mensal && values.informar_valor_parcela;
 		try {
 			const response = await fetch(`/api/gasto-previsto/${id}`, {
 				method: 'PUT',
@@ -195,19 +180,17 @@ export function UpdateForm({ id }) {
 				body: JSON.stringify({
 					nome: values.nome,
 					motivo: values.motivo,
-					valor_total:
-						displayedTotal(values) === ''
-							? null
-							: Number(displayedTotal(values)),
+					valor_total: enterInstallment
+						? null
+						: Number(values.valor_total),
 					mensal,
-					valor_fixo: mensal && values.valor_fixo === 'true',
-					parcelas_totais: mensal
-						? Number(values.parcelas_totais)
-						: null,
-					valor_parcela: mensal
-						? displayedInstallment(values) === ''
-							? null
-							: Number(displayedInstallment(values))
+					valor_fixo: values.valor_fixo === 'true',
+					parcelas_totais:
+						mensal && !recurring
+							? Number(values.parcelas_totais)
+							: null,
+					valor_parcela: enterInstallment
+						? Number(values.valor_parcela)
 						: null,
 					dia_cobranca_mes:
 						values.dia_cobranca_mes === ''
@@ -239,7 +222,8 @@ export function UpdateForm({ id }) {
 	}
 
 	const mensal = values.mensal === 'true';
-	const manual = mensal && values.valor_fixo === 'true';
+	const enterInstallment = mensal && values.informar_valor_parcela;
+	const recurring = mensal && values.gasto_recorrente;
 
 	if (loading)
 		return <p className={commonStyles.message}>Carregando...</p>;
@@ -271,22 +255,6 @@ export function UpdateForm({ id }) {
 					/>
 				</div>
 				<div className={styles.field}>
-					<label htmlFor="valor_total">
-						Valor total{!manual && ' *'}
-					</label>
-					<input
-						disabled={manual}
-						id="valor_total"
-						onChange={(event) =>
-							updateValue('valor_total', event.target.value)
-						}
-						required={!manual}
-						step="any"
-						type="number"
-						value={displayedTotal(values)}
-					/>
-				</div>
-				<div className={styles.field}>
 					<label htmlFor="mensal">Mensal *</label>
 					<select
 						id="mensal"
@@ -299,60 +267,109 @@ export function UpdateForm({ id }) {
 						<option value="false">Não</option>
 					</select>
 				</div>
+				<div className={styles.field}>
+					<label htmlFor="valor_fixo">Valor fixo *</label>
+					<select
+						id="valor_fixo"
+						onChange={(event) =>
+							updateValue('valor_fixo', event.target.value)
+						}
+						required
+						value={values.valor_fixo}
+					>
+						<option value="true">Sim</option>
+						<option value="false">Não</option>
+					</select>
+				</div>
 				{mensal && (
-					<div className={styles.field}>
-						<label htmlFor="parcelas_totais">Parcelas totais *</label>
-						<input
-							id="parcelas_totais"
-							min="1"
-							onChange={(event) =>
-								updateValue(
-									'parcelas_totais',
-									event.target.value
-								)
-							}
-							required
-							step="1"
-							type="number"
-							value={values.parcelas_totais}
-						/>
+					<div className={styles.checkboxOptions}>
+						<label className={styles.inlineCheckbox}>
+							<input
+								checked={values.informar_valor_parcela}
+								onChange={(event) =>
+									changeInstallmentEntry(
+										event.target.checked
+									)
+								}
+								type="checkbox"
+							/>
+							<span>Informar valor da parcela</span>
+						</label>
+						<label className={styles.inlineCheckbox}>
+							<input
+								checked={values.gasto_recorrente}
+								onChange={(event) =>
+									updateValue(
+										'gasto_recorrente',
+										event.target.checked
+									)
+								}
+								type="checkbox"
+							/>
+							<span>Gasto recorrente</span>
+						</label>
 					</div>
 				)}
 				{mensal && (
 					<div className={styles.field}>
-						<label htmlFor="valor_parcela">
-							Valor da parcela{manual && ' *'}
+						<label htmlFor="parcelas_totais">
+							Parcelas totais{!recurring && ' *'}
 						</label>
-						<div className={styles.valueInputRow}>
+						{recurring ? (
 							<input
-								disabled={!manual}
-								id="valor_parcela"
+								disabled
+								id="parcelas_totais"
+								type="text"
+								value="Sem limite"
+							/>
+						) : (
+							<input
+								id="parcelas_totais"
+								min="1"
 								onChange={(event) =>
 									updateValue(
-										'valor_parcela',
+										'parcelas_totais',
 										event.target.value
 									)
 								}
-								required={manual}
-								step="any"
+								required
+								step="1"
 								type="number"
-								value={displayedInstallment(values)}
+								value={values.parcelas_totais}
 							/>
-							<label className={styles.inlineCheckbox}>
-								<input
-									checked={manual}
-									onChange={(event) =>
-										changeFixedInstallment(
-											event.target.checked
-										)
-									}
-									type="checkbox"
-								/>
-								<span>Valor fixo</span>
-							</label>
-						</div>
+						)}
 					</div>
 				)}
+				<div className={styles.field}>
+					<label htmlFor="valor_total">Valor total *</label>
+					<input
+						disabled={enterInstallment}
+						id="valor_total"
+						onChange={(event) =>
+							updateValue('valor_total', event.target.value)
+						}
+						required={!enterInstallment}
+						step="any"
+						type="number"
+						value={displayedTotal(values)}
+					/>
+				</div>
+				<div className={styles.field}>
+					<label htmlFor="valor_parcela">
+						Valor da parcela{enterInstallment && ' *'}
+					</label>
+					<input
+						disabled={!enterInstallment}
+						id="valor_parcela"
+						onChange={(event) =>
+							updateValue('valor_parcela', event.target.value)
+						}
+						required={enterInstallment}
+						step="any"
+						type="number"
+						value={displayedInstallment(values)}
+					/>
+				</div>
 				<div className={styles.field}>
 					<label htmlFor="dia_cobranca_mes">
 						Dia da cobrança no mês *
@@ -370,46 +387,25 @@ export function UpdateForm({ id }) {
 						value={values.dia_cobranca_mes}
 					/>
 				</div>
-				<div className={styles.field}>
-					<label htmlFor="forma_pagamento_id">
-						Forma de pagamento *
-					</label>
-					<select
-						id="forma_pagamento_id"
-						onChange={(event) =>
-							updateValue(
-								'forma_pagamento_id',
-								event.target.value
-							)
-						}
-						required
-						value={values.forma_pagamento_id}
-					>
-						<option value="">Selecione</option>
-						{formas.map((forma) => (
-							<option key={forma.id} value={forma.id}>
-								{forma.nome ?? `#${forma.id}`}
-							</option>
-						))}
-					</select>
-				</div>
-				<div className={styles.field}>
-					<label htmlFor="tipo_id">Tipo</label>
-					<select
-						id="tipo_id"
-						onChange={(event) =>
-							updateValue('tipo_id', event.target.value)
-						}
-						value={values.tipo_id}
-					>
-						<option value="">Selecione</option>
-						{tipos.map((tipo) => (
-							<option key={tipo.id} value={tipo.id}>
-								{tipo.nome ?? `#${tipo.id}`}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="forma-pagamento"
+					id="forma_pagamento_id"
+					label="Forma de pagamento *"
+					onChange={(value) => updateValue('forma_pagamento_id', value)}
+					onCreated={(forma) => setFormas((current) => [...current, forma])}
+					options={formas}
+					required
+					value={values.forma_pagamento_id}
+				/>
+				<QuickCreateSelect
+					entity="tipo"
+					id="tipo_id"
+					label="Tipo"
+					onChange={(value) => updateValue('tipo_id', value)}
+					onCreated={(tipo) => setTipos((current) => [...current, tipo])}
+					options={tipos}
+					value={values.tipo_id}
+				/>
 				<div className={styles.field}>
 					<label htmlFor="finalizado">Finalizado *</label>
 					<select

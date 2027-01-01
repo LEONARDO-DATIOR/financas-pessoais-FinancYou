@@ -58,7 +58,7 @@ describe('POST /api/gasto-previsto', () => {
 			request(
 				gastoPrevisto({
 					nome: 'Notebook',
-					valor_fixo: true,
+					valor_fixo: false,
 					valor_total: null,
 					valor_parcela: 250,
 					parcelas_totais: 4
@@ -70,8 +70,82 @@ describe('POST /api/gasto-previsto', () => {
 		expect(await response.json()).toMatchObject({
 			valor_total: 1000,
 			valor_pendente: 1000,
-			parcelas_pendentes: 4
+			parcelas_pendentes: 4,
+			valor_parcela: 250
 		});
+	});
+
+	it('mantém valor fixo independente do cálculo da parcela', async () => {
+		const response = await POST(
+			request(
+				gastoPrevisto({
+					valor_fixo: true,
+					valor_total: 120,
+					parcelas_totais: 3
+				})
+			)
+		);
+
+		expect(response.status).toBe(200);
+		expect(await response.json()).toMatchObject({
+			valor_fixo: true,
+			valor_total: 120,
+			valor_parcela: 40
+		});
+	});
+
+	it('permite cobrança mensal sem fim definido', async () => {
+		const response = await POST(
+			request(
+				gastoPrevisto({
+					valor_total: 75,
+					parcelas_totais: null
+				})
+			)
+		);
+
+		expect(response.status).toBe(200);
+		expect(await response.json()).toMatchObject({
+			valor_total: 75,
+			valor_pendente: 75,
+			parcelas_totais: null,
+			parcelas_pendentes: null,
+			valor_parcela: 75
+		});
+	});
+
+	it('usa o valor informado da parcela como valor mensal sem fim definido', async () => {
+		const response = await POST(
+			request(
+				gastoPrevisto({
+					valor_total: null,
+					valor_parcela: 28,
+					parcelas_totais: null
+				})
+			)
+		);
+
+		expect(response.status).toBe(200);
+		expect(await response.json()).toMatchObject({
+			valor_total: 28,
+			valor_pendente: 28,
+			parcelas_totais: null,
+			parcelas_pendentes: null,
+			valor_parcela: 28
+		});
+	});
+
+	it('rejeita informar valor total e valor da parcela ao mesmo tempo', async () => {
+		const response = await POST(
+			request(
+				gastoPrevisto({
+					valor_parcela: 40
+				})
+			)
+		);
+
+		expect(response.status).toBe(400);
+		expect(entityService.create).not.toHaveBeenCalled();
 	});
 
 	it.each([

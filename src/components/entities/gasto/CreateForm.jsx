@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import commonStyles from '../../shared/FinanceCommon.module.css';
 import styles from '../../shared/Forms.module.css';
+import { QuickCreateSelect } from '../../shared/QuickCreateSelect/QuickCreateSelect.jsx';
 
 export function CreateForm() {
 	const [values, setValues] = useState({
@@ -167,63 +168,45 @@ export function CreateForm() {
 					</select>
 				</div>
 				{values.previsto === 'true' && (
-					<div className={styles.field}>
-						<label htmlFor="gasto_previsto_id">Gasto previsto</label>
-						<select
-							id="gasto_previsto_id"
-							onChange={(event) =>
-								updateValue(
-									'gasto_previsto_id',
-									event.target.value
-								)
-							}
-							value={values.gasto_previsto_id}
-						>
-							<option value="">Selecione</option>
-							{optionsFor(options.previstos).map((option) => (
-								<option key={option.value} value={option.value}>
-									{option.label}
-								</option>
-							))}
-						</select>
-					</div>
+					<QuickCreateSelect
+						entity="gasto-previsto"
+						id="gasto_previsto_id"
+						label="Gasto previsto"
+						onChange={(value) => updateValue('gasto_previsto_id', value)}
+						onCreated={(row) => setOptions((current) => ({
+							...current,
+							previstos: [...current.previstos, row]
+						}))}
+						options={options.previstos}
+						value={values.gasto_previsto_id}
+					/>
 				)}
-				<div className={styles.field}>
-					<label htmlFor="forma_pagamento_id">Forma de pagamento *</label>
-					<select
-						id="forma_pagamento_id"
-						onChange={(event) =>
-							updateValue('forma_pagamento_id', event.target.value)
-						}
-						required
-						value={values.forma_pagamento_id}
-					>
-						<option value="">Selecione</option>
-						{optionsFor(options.formas).map((option) => (
-							<option key={option.value} value={option.value}>
-								{option.label}
-							</option>
-						))}
-					</select>
-				</div>
-				<div className={styles.field}>
-					<label htmlFor="categoria_id">Categoria *</label>
-					<select
-						id="categoria_id"
-						onChange={(event) =>
-							updateValue('categoria_id', event.target.value)
-						}
-						required
-						value={values.categoria_id}
-					>
-						<option value="">Selecione</option>
-						{optionsFor(options.categorias).map((option) => (
-							<option key={option.value} value={option.value}>
-								{option.label}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="forma-pagamento"
+					id="forma_pagamento_id"
+					label="Forma de pagamento *"
+					onChange={(value) => updateValue('forma_pagamento_id', value)}
+					onCreated={(row) => setOptions((current) => ({
+						...current,
+						formas: [...current.formas, row]
+					}))}
+					options={options.formas}
+					required
+					value={values.forma_pagamento_id}
+				/>
+				<QuickCreateSelect
+					entity="categoria"
+					id="categoria_id"
+					label="Categoria *"
+					onChange={(value) => updateValue('categoria_id', value)}
+					onCreated={(row) => setOptions((current) => ({
+						...current,
+						categorias: [...current.categorias, row]
+					}))}
+					options={options.categorias}
+					required
+					value={values.categoria_id}
+				/>
 				<div className={styles.field}>
 					<label htmlFor="valor">Valor *</label>
 					<input
@@ -235,24 +218,19 @@ export function CreateForm() {
 						value={values.valor}
 					/>
 				</div>
-				<div className={styles.field}>
-					<label htmlFor="renda_id">Renda *</label>
-					<select
-						id="renda_id"
-						onChange={(event) =>
-							updateValue('renda_id', event.target.value)
-						}
-						required
-						value={values.renda_id}
-					>
-						<option value="">Selecione</option>
-						{optionsFor(options.rendas).map((option) => (
-							<option key={option.value} value={option.value}>
-								{option.label}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="renda"
+					id="renda_id"
+					label="Renda *"
+					onChange={(value) => updateValue('renda_id', value)}
+					onCreated={(row) => setOptions((current) => ({
+						...current,
+						rendas: [...current.rendas, row]
+					}))}
+					options={options.rendas}
+					required
+					value={values.renda_id}
+				/>
 				{error && (
 					<p className={commonStyles.error} role="alert">
 						{error}

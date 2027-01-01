@@ -96,8 +96,7 @@ export const entityDefinitions = {
 				name: 'valor_total',
 				label: 'Valor total',
 				kind: 'number',
-				required: false,
-				requiredWhen: { field: 'valor_fixo', value: false }
+				required: false
 			},
 			{
 				name: 'valor_pendente',
@@ -117,18 +116,15 @@ export const entityDefinitions = {
 				label: 'Valor fixo',
 				kind: 'boolean',
 				required: true,
-				defaultValue: false,
-				renderWith: 'valor_parcela'
+				defaultValue: false
 			},
 			{
 				name: 'parcelas_totais',
 				label: 'Parcelas totais',
 				kind: 'integer',
 				required: false,
-				requiredWhen: { field: 'mensal', value: true },
 				visibleWhen: { field: 'mensal', value: true },
-				min: 1,
-				defaultValue: 1
+				min: 1
 			},
 			{
 				name: 'parcelas_pendentes',
@@ -142,7 +138,6 @@ export const entityDefinitions = {
 				label: 'Valor da parcela',
 				kind: 'number',
 				required: false,
-				requiredWhen: { field: 'valor_fixo', value: true },
 				visibleWhen: { field: 'mensal', value: true }
 			},
 			{
