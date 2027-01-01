@@ -91,7 +91,7 @@ export function CreateForm() {
 					/>
 				</div>
 				<div className={styles.field}>
-					<label htmlFor="data">Data *</label>
+					<label htmlFor="data">Data recebimento *</label>
 					<input
 						id="data"
 						name="data"
@@ -120,7 +120,9 @@ export function CreateForm() {
 					id="fonte_renda_id"
 					label="Fonte de renda *"
 					onChange={setFonteRendaId}
-					onCreated={(fonte) => setFontes((current) => [...current, fonte])}
+					onCreated={(fonte) =>
+						setFontes((current) => [...current, fonte])
+					}
 					options={fontes}
 					required
 					value={fonteRendaId}

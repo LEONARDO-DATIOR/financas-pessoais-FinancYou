@@ -59,23 +59,23 @@ export function CreateForm() {
 					/>
 				</div>
 				<div className={styles.field}>
-					<label htmlFor="tempo">Tempo</label>
+					<label htmlFor="tempo">Tempo em meses *</label>
 					<input
 						id="tempo"
 						name="tempo"
 						onChange={(event) => setTempo(event.target.value)}
+						required
 						type="text"
 						value={tempo}
 					/>
 				</div>
 				<div className={styles.field}>
-					<label htmlFor="valor_medio">Valor médio</label>
+					<label htmlFor="valor_medio">Valor recebimento *</label>
 					<input
 						id="valor_medio"
 						name="valor_medio"
-						onChange={(event) =>
-							setValorMedio(event.target.value)
-						}
+						onChange={(event) => setValorMedio(event.target.value)}
+						required
 						step="any"
 						type="number"
 						value={valorMedio}
