@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import commonStyles from '../../shared/FinanceCommon.module.css';
 import styles from '../../shared/Forms.module.css';
+import { QuickCreateSelect } from '../../shared/QuickCreateSelect/QuickCreateSelect.jsx';
 
 export function CreateForm() {
 	const [nome, setNome] = useState('');
@@ -114,25 +115,16 @@ export function CreateForm() {
 						value={valorRecebido}
 					/>
 				</div>
-				<div className={styles.field}>
-					<label htmlFor="fonte_renda_id">Fonte de renda *</label>
-					<select
-						id="fonte_renda_id"
-						name="fonte_renda_id"
-						onChange={(event) =>
-							setFonteRendaId(event.target.value)
-						}
-						required
-						value={fonteRendaId}
-					>
-						<option value="">Selecione</option>
-						{fontes.map((fonte) => (
-							<option key={fonte.id} value={fonte.id}>
-								{fonte.nome ?? `#${fonte.id}`}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="fonte-renda"
+					id="fonte_renda_id"
+					label="Fonte de renda *"
+					onChange={setFonteRendaId}
+					onCreated={(fonte) => setFontes((current) => [...current, fonte])}
+					options={fontes}
+					required
+					value={fonteRendaId}
+				/>
 				{error && (
 					<p className={commonStyles.error} role="alert">
 						{error}

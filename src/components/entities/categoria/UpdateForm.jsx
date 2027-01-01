@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import commonStyles from '../../shared/FinanceCommon.module.css';
 import styles from '../../shared/Forms.module.css';
+import { QuickCreateSelect } from '../../shared/QuickCreateSelect/QuickCreateSelect.jsx';
 
 export function UpdateForm({ id }) {
 	const [nome, setNome] = useState('');
@@ -133,23 +134,16 @@ export function UpdateForm({ id }) {
 						value={importancia}
 					/>
 				</div>
-				<div className={styles.field}>
-					<label htmlFor="tipo_id">Tipo *</label>
-					<select
-						id="tipo_id"
-						name="tipo_id"
-						onChange={(event) => setTipoId(event.target.value)}
-						required
-						value={tipoId}
-					>
-						<option value="">Selecione</option>
-						{tipos.map((tipo) => (
-							<option key={tipo.id} value={tipo.id}>
-								{tipo.nome ?? `#${tipo.id}`}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="tipo"
+					id="tipo_id"
+					label="Tipo *"
+					onChange={setTipoId}
+					onCreated={(tipo) => setTipos((current) => [...current, tipo])}
+					options={tipos}
+					required
+					value={tipoId}
+				/>
 				{error && (
 					<p className={commonStyles.error} role="alert">
 						{error}

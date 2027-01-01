@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import commonStyles from '../../shared/FinanceCommon.module.css';
 import styles from '../../shared/Forms.module.css';
+import { QuickCreateSelect } from '../../shared/QuickCreateSelect/QuickCreateSelect.jsx';
 
 export function CreateForm() {
 	const [values, setValues] = useState({
@@ -322,46 +323,25 @@ export function CreateForm() {
 						value={values.dia_cobranca_mes}
 					/>
 				</div>
-				<div className={styles.field}>
-					<label htmlFor="forma_pagamento_id">
-						Forma de pagamento *
-					</label>
-					<select
-						id="forma_pagamento_id"
-						onChange={(event) =>
-							updateValue(
-								'forma_pagamento_id',
-								event.target.value
-							)
-						}
-						required
-						value={values.forma_pagamento_id}
-					>
-						<option value="">Selecione</option>
-						{formas.map((forma) => (
-							<option key={forma.id} value={forma.id}>
-								{forma.nome ?? `#${forma.id}`}
-							</option>
-						))}
-					</select>
-				</div>
-				<div className={styles.field}>
-					<label htmlFor="tipo_id">Tipo</label>
-					<select
-						id="tipo_id"
-						onChange={(event) =>
-							updateValue('tipo_id', event.target.value)
-						}
-						value={values.tipo_id}
-					>
-						<option value="">Selecione</option>
-						{tipos.map((tipo) => (
-							<option key={tipo.id} value={tipo.id}>
-								{tipo.nome ?? `#${tipo.id}`}
-							</option>
-						))}
-					</select>
-				</div>
+				<QuickCreateSelect
+					entity="forma-pagamento"
+					id="forma_pagamento_id"
+					label="Forma de pagamento *"
+					onChange={(value) => updateValue('forma_pagamento_id', value)}
+					onCreated={(forma) => setFormas((current) => [...current, forma])}
+					options={formas}
+					required
+					value={values.forma_pagamento_id}
+				/>
+				<QuickCreateSelect
+					entity="tipo"
+					id="tipo_id"
+					label="Tipo"
+					onChange={(value) => updateValue('tipo_id', value)}
+					onCreated={(tipo) => setTipos((current) => [...current, tipo])}
+					options={tipos}
+					value={values.tipo_id}
+				/>
 				<div className={styles.field}>
 					<label htmlFor="finalizado">Finalizado *</label>
 					<select
