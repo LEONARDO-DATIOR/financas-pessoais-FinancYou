@@ -1,7 +1,10 @@
 node_modules
 .next
+.next-test*
 .env
 .env.local
+.env.development
+.env.development.local
 coverage
 npm-debug.log*
 AGENTS.md
