@@ -1,9 +1,8 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": [
-        "src/*"
+        "./src/*"
       ]
     },
     "target": "ES2017",
@@ -36,12 +35,8 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx",
-    ".next-test-7608/types/**/*.ts",
-    ".next-test-7608/dev/types/**/*.ts",
-    ".next-test-28932/types/**/*.ts",
-    ".next-test-28932/dev/types/**/*.ts",
-    ".next-test-11760/types/**/*.ts",
-    ".next-test-11760/dev/types/**/*.ts"
+    ".next-test/types/**/*.ts",
+    ".next-test/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
