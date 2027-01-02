@@ -68,8 +68,7 @@ export function UpdateForm({ id }) {
 		}
 	}
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>

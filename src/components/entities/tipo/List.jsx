@@ -46,7 +46,9 @@ export function List() {
 			});
 			if (!response.ok) {
 				const result = await response.json();
-				throw new Error(result.error ?? 'Não foi possível excluir o registro.');
+				throw new Error(
+					result.error ?? 'Não foi possível excluir o registro.'
+				);
 			}
 			setRecords((current) =>
 				current.filter((record) => record.id !== id)
@@ -70,10 +72,7 @@ export function List() {
 						Gerencie seus registros financeiros.
 					</p>
 				</div>
-				<Link
-					className={commonStyles.primaryButton}
-					href="/tipo/novo"
-				>
+				<Link className={commonStyles.primaryButton} href="/tipo/novo">
 					Novo cadastro
 				</Link>
 			</header>
@@ -102,12 +101,16 @@ export function List() {
 								<tr key={record.id}>
 									<td>{record.nome}</td>
 									<td className={styles.actions}>
-										<Link href={`/tipo/${record.id}/editar`}>
+										<Link
+											href={`/tipo/${record.id}/editar`}
+										>
 											Editar
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir

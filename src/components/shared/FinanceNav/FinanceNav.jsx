@@ -51,7 +51,16 @@ function NavIcon({ name }) {
 	};
 
 	return (
-		<svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+		<svg
+			className={styles.icon}
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.7"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+		>
 			{icons[name]}
 		</svg>
 	);
@@ -102,7 +111,12 @@ export function FinanceNav() {
 
 				<section className={styles.typeGroup}>
 					<p className={styles.caption}>CONFIG GERAL</p>
-					<Link className={styles.iconLink} href="/tipo" aria-label="Tipos" title="Tipos">
+					<Link
+						className={styles.iconLink}
+						href="/tipo"
+						aria-label="Tipos"
+						title="Tipos"
+					>
 						<NavIcon name="type" />
 					</Link>
 				</section>

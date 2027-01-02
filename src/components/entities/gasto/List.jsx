@@ -13,9 +13,9 @@ function showValue(value) {
 
 function showDate(value) {
 	if (value === null || value === undefined || value === '') return '—';
-	return new Date(`${String(value).slice(0, 10)}T12:00:00`).toLocaleDateString(
-		'pt-BR'
-	);
+	return new Date(
+		`${String(value).slice(0, 10)}T12:00:00`
+	).toLocaleDateString('pt-BR');
 }
 
 function showCurrency(value) {
@@ -52,7 +52,9 @@ export function List() {
 					fetch('/api/renda')
 				]);
 				if (relationResponses.some((item) => !item.ok))
-					throw new Error('Não foi possível carregar os relacionamentos.');
+					throw new Error(
+						'Não foi possível carregar os relacionamentos.'
+					);
 				const [formas, categorias, previstos, rendas] =
 					await Promise.all(
 						relationResponses.map((item) => item.json())
@@ -138,10 +140,7 @@ export function List() {
 						Gerencie seus registros financeiros.
 					</p>
 				</div>
-				<Link
-					className={commonStyles.primaryButton}
-					href="/gasto/novo"
-				>
+				<Link className={commonStyles.primaryButton} href="/gasto/novo">
 					Novo cadastro
 				</Link>
 			</header>
@@ -190,7 +189,9 @@ export function List() {
 										{names.formas[
 											Number(record.forma_pagamento_id)
 										] ??
-											showValue(record.forma_pagamento_id)}
+											showValue(
+												record.forma_pagamento_id
+											)}
 									</td>
 									<td>
 										{names.categorias[
@@ -199,8 +200,9 @@ export function List() {
 									</td>
 									<td>{showCurrency(record.valor)}</td>
 									<td>
-										{names.rendas[Number(record.renda_id)] ??
-											showValue(record.renda_id)}
+										{names.rendas[
+											Number(record.renda_id)
+										] ?? showValue(record.renda_id)}
 									</td>
 									<td className={styles.actions}>
 										<Link
@@ -210,7 +212,9 @@ export function List() {
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir

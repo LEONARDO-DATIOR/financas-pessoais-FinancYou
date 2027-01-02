@@ -12,7 +12,7 @@
 		"dev:all": "npm run wait-for-postgres && npm run dev",
 		"build": "next build",
 		"start": "next start",
-		"lint:prettier:check": "prettier --check .",
+		"lint:prettier:check": "npx prettier --version && npx prettier --check . --end-of-line auto",
 		"lint:prettier:fix": "prettier --write .",
 		"db:up": "npm run services:up && npm run migrate",
 		"db:down": "docker compose --env-file .env.development down -v",

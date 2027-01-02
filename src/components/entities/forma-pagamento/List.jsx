@@ -113,7 +113,9 @@ export function List() {
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir

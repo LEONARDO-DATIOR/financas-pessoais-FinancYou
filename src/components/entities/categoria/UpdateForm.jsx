@@ -81,13 +81,16 @@ export function UpdateForm({ id }) {
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					nome,
-					importancia: importancia === '' ? null : Number(importancia),
+					importancia:
+						importancia === '' ? null : Number(importancia),
 					tipo_id: tipoId === '' ? null : Number(tipoId)
 				})
 			});
 			const result = await response.json();
 			if (!response.ok)
-				throw new Error(result.error ?? 'Não foi possível salvar o registro.');
+				throw new Error(
+					result.error ?? 'Não foi possível salvar o registro.'
+				);
 			window.location.assign('/categoria');
 		} catch (reason) {
 			setError(
@@ -99,8 +102,7 @@ export function UpdateForm({ id }) {
 		}
 	}
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>
@@ -125,9 +127,7 @@ export function UpdateForm({ id }) {
 						max="5"
 						min="1"
 						name="importancia"
-						onChange={(event) =>
-							setImportancia(event.target.value)
-						}
+						onChange={(event) => setImportancia(event.target.value)}
 						required
 						step="1"
 						type="number"
@@ -139,7 +139,9 @@ export function UpdateForm({ id }) {
 					id="tipo_id"
 					label="Tipo *"
 					onChange={setTipoId}
-					onCreated={(tipo) => setTipos((current) => [...current, tipo])}
+					onCreated={(tipo) =>
+						setTipos((current) => [...current, tipo])
+					}
 					options={tipos}
 					required
 					value={tipoId}

@@ -21,7 +21,9 @@ export function List() {
 				const rows = await response.json();
 				const tipoResponse = await fetch('/api/tipo');
 				if (!tipoResponse.ok)
-					throw new Error('Não foi possível carregar os relacionamentos.');
+					throw new Error(
+						'Não foi possível carregar os relacionamentos.'
+					);
 				const tipos = await tipoResponse.json();
 				if (active) {
 					setRecords(rows);
@@ -60,7 +62,9 @@ export function List() {
 			});
 			if (!response.ok) {
 				const result = await response.json();
-				throw new Error(result.error ?? 'Não foi possível excluir o registro.');
+				throw new Error(
+					result.error ?? 'Não foi possível excluir o registro.'
+				);
 			}
 			setRecords((current) =>
 				current.filter((record) => record.id !== id)
@@ -131,7 +135,9 @@ export function List() {
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir
