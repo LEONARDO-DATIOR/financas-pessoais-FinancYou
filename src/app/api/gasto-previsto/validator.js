@@ -29,11 +29,9 @@ export function validateGastoPrevisto(input) {
 	const result = collectFields({
 		nome: parseText(input.nome, 'Nome'),
 		motivo: parseText(input.motivo, 'Motivo', false),
-		valor_total: parseNumber(
-			input.valor_total,
-			'Valor total',
-			{ required: !monthly || !hasInstallment }
-		),
+		valor_total: parseNumber(input.valor_total, 'Valor total', {
+			required: !monthly || !hasInstallment
+		}),
 		mensal: parseBoolean(input.mensal, 'Mensal'),
 		valor_fixo: parseBoolean(input.valor_fixo, 'Valor fixo'),
 		parcelas_totais: parseNumber(
@@ -62,19 +60,19 @@ export function validateGastoPrevisto(input) {
 	});
 	if ('error' in result) return result;
 
-	const parcelas = result.values.mensal
-		? result.values.parcelas_totais
-		: 1;
-	const valorTotal = result.values.valor_parcela !== null
-		? parcelas === null
+	const parcelas = result.values.mensal ? result.values.parcelas_totais : 1;
+	const valorTotal =
+		result.values.valor_parcela !== null
+			? parcelas === null
+				? result.values.valor_parcela
+				: result.values.valor_parcela * parcelas
+			: result.values.valor_total;
+	const valorParcela =
+		result.values.valor_parcela !== null
 			? result.values.valor_parcela
-			: result.values.valor_parcela * parcelas
-		: result.values.valor_total;
-	const valorParcela = result.values.valor_parcela !== null
-		? result.values.valor_parcela
-		: parcelas === null
-			? valorTotal
-			: valorTotal / parcelas;
+			: parcelas === null
+				? valorTotal
+				: valorTotal / parcelas;
 
 	return {
 		values: {

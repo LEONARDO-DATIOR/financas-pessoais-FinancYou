@@ -78,8 +78,7 @@ export function UpdateForm({ id }) {
 		}
 	}
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>
@@ -112,9 +111,7 @@ export function UpdateForm({ id }) {
 					<input
 						id="valor_medio"
 						name="valor_medio"
-						onChange={(event) =>
-							setValorMedio(event.target.value)
-						}
+						onChange={(event) => setValorMedio(event.target.value)}
 						step="any"
 						type="number"
 						value={valorMedio}

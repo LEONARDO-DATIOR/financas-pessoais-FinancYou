@@ -51,7 +51,9 @@ export function UpdateForm({ id }) {
 			});
 			const result = await response.json();
 			if (!response.ok)
-				throw new Error(result.error ?? 'Não foi possível salvar o registro.');
+				throw new Error(
+					result.error ?? 'Não foi possível salvar o registro.'
+				);
 			window.location.assign('/tipo');
 		} catch (reason) {
 			setError(
@@ -63,8 +65,7 @@ export function UpdateForm({ id }) {
 		}
 	}
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>

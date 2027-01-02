@@ -47,8 +47,21 @@ function quote(value) {
 const port = await findAvailablePort();
 const baseUrl = `http://127.0.0.1:${port}`;
 const distDir = '.next-test';
-const nextCli = path.join(projectRoot, 'node_modules', 'next', 'dist', 'bin', 'next');
-const jestCli = path.join(projectRoot, 'node_modules', 'jest', 'bin', 'jest.js');
+const nextCli = path.join(
+	projectRoot,
+	'node_modules',
+	'next',
+	'dist',
+	'bin',
+	'next'
+);
+const jestCli = path.join(
+	projectRoot,
+	'node_modules',
+	'jest',
+	'bin',
+	'jest.js'
+);
 const waitForNext = path.join(projectRoot, 'scripts', 'wait-for-next.js');
 const node = quote(process.execPath);
 const extraJestArgs = process.argv.slice(2).map(quote).join(' ');

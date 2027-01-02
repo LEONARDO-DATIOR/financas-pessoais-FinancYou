@@ -106,8 +106,7 @@ export function UpdateForm({ id }) {
 		}
 	}
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>
@@ -155,7 +154,9 @@ export function UpdateForm({ id }) {
 					id="fonte_renda_id"
 					label="Fonte de renda *"
 					onChange={setFonteRendaId}
-					onCreated={(fonte) => setFontes((current) => [...current, fonte])}
+					onCreated={(fonte) =>
+						setFontes((current) => [...current, fonte])
+					}
 					options={fontes}
 					required
 					value={fonteRendaId}

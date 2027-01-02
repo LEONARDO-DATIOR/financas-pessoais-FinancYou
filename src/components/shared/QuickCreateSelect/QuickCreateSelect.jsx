@@ -151,12 +151,22 @@ export function QuickCreateSelect({
 			.then(async (responses) => {
 				if (responses.some((response) => !response.ok))
 					throw new Error('Não foi possível carregar opções.');
-				return Promise.all(responses.map((response) => response.json()));
+				return Promise.all(
+					responses.map((response) => response.json())
+				);
 			})
 			.then((rows) => {
 				if (!active) return;
-				if (entity === 'categoria') setDependencies((current) => ({ ...current, tipos: rows[0] }));
-				if (entity === 'renda') setDependencies((current) => ({ ...current, 'fontes-renda': rows[0] }));
+				if (entity === 'categoria')
+					setDependencies((current) => ({
+						...current,
+						tipos: rows[0]
+					}));
+				if (entity === 'renda')
+					setDependencies((current) => ({
+						...current,
+						'fontes-renda': rows[0]
+					}));
 				if (entity === 'gasto-previsto') {
 					setDependencies((current) => ({
 						...current,
@@ -167,7 +177,11 @@ export function QuickCreateSelect({
 			})
 			.catch((reason) => {
 				if (active)
-					setError(reason instanceof Error ? reason.message : 'Não foi possível carregar opções.');
+					setError(
+						reason instanceof Error
+							? reason.message
+							: 'Não foi possível carregar opções.'
+					);
 			});
 
 		return () => {
@@ -207,7 +221,10 @@ export function QuickCreateSelect({
 			payload = {
 				nome: values.nome,
 				tempo: values.tempo,
-				valor_medio: values.valor_medio === '' ? null : Number(values.valor_medio)
+				valor_medio:
+					values.valor_medio === ''
+						? null
+						: Number(values.valor_medio)
 			};
 		}
 		if (entity === 'categoria') {
@@ -227,8 +244,7 @@ export function QuickCreateSelect({
 		}
 		if (entity === 'gasto-previsto') {
 			const monthly = values.mensal === 'true';
-			const enterInstallment =
-				monthly && values.informar_valor_parcela;
+			const enterInstallment = monthly && values.informar_valor_parcela;
 			const recurring = monthly && values.gasto_recorrente;
 			payload = {
 				nome: values.nome,
@@ -260,21 +276,26 @@ export function QuickCreateSelect({
 			});
 			const result = await response.json();
 			if (!response.ok)
-				throw new Error(result.error ?? 'Não foi possível salvar o registro.');
+				throw new Error(
+					result.error ?? 'Não foi possível salvar o registro.'
+				);
 
 			onChange(String(result.id));
 			onCreated?.(result);
 			setSaving(false);
 			setOpen(false);
 		} catch (reason) {
-			setError(reason instanceof Error ? reason.message : 'Não foi possível salvar o registro.');
+			setError(
+				reason instanceof Error
+					? reason.message
+					: 'Não foi possível salvar o registro.'
+			);
 			setSaving(false);
 		}
 	}
 
 	const monthly = values.mensal === 'true';
-	const enterInstallment =
-		monthly && values.informar_valor_parcela;
+	const enterInstallment = monthly && values.informar_valor_parcela;
 	const recurring = monthly && values.gasto_recorrente;
 
 	function handleFormKeyDown(event) {
@@ -321,174 +342,512 @@ export function QuickCreateSelect({
 			</div>
 
 			{open && (
-				<div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => {
-					if (event.target === event.currentTarget) setOpen(false);
-				}}>
-					<section aria-labelledby="quick-create-title" aria-modal="true" className={styles.modal} role="dialog">
+				<div
+					className={styles.modalBackdrop}
+					role="presentation"
+					onMouseDown={(event) => {
+						if (event.target === event.currentTarget)
+							setOpen(false);
+					}}
+				>
+					<section
+						aria-labelledby="quick-create-title"
+						aria-modal="true"
+						className={styles.modal}
+						role="dialog"
+					>
 						<div className={styles.modalHeader}>
-							<h2 id="quick-create-title">Cadastrar {config.title}</h2>
-							<button aria-label="Fechar" className={styles.modalClose} onClick={() => setOpen(false)} type="button">×</button>
+							<h2 id="quick-create-title">
+								Cadastrar {config.title}
+							</h2>
+							<button
+								aria-label="Fechar"
+								className={styles.modalClose}
+								onClick={() => setOpen(false)}
+								type="button"
+							>
+								×
+							</button>
 						</div>
 						<div
-						 aria-label={`Cadastrar ${config.title}`}
-						 className={styles.quickCreateForm}
-						 onKeyDown={handleFormKeyDown}
-						 ref={modalFormRef}
-						 role="form"
+							aria-label={`Cadastrar ${config.title}`}
+							className={styles.quickCreateForm}
+							onKeyDown={handleFormKeyDown}
+							ref={modalFormRef}
+							role="form"
 						>
-							{(entity === 'tipo' || entity === 'fonte-renda' || entity === 'forma-pagamento' || entity === 'categoria' || entity === 'renda' || entity === 'gasto-previsto') && (
+							{(entity === 'tipo' ||
+								entity === 'fonte-renda' ||
+								entity === 'forma-pagamento' ||
+								entity === 'categoria' ||
+								entity === 'renda' ||
+								entity === 'gasto-previsto') && (
 								<div className={styles.field}>
 									<label htmlFor="quick-nome">Nome *</label>
-									<input id="quick-nome" onChange={(event) => updateValue('nome', event.target.value)} required type="text" value={values.nome} />
+									<input
+										id="quick-nome"
+										onChange={(event) =>
+											updateValue(
+												'nome',
+												event.target.value
+											)
+										}
+										required
+										type="text"
+										value={values.nome}
+									/>
 								</div>
 							)}
 
-							{entity === 'fonte-renda' && <>
-								<div className={styles.field}>
-									<label htmlFor="quick-tempo">Tempo</label>
-									<input id="quick-tempo" onChange={(event) => updateValue('tempo', event.target.value)} type="text" value={values.tempo} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-valor-medio">Valor médio</label>
-									<input id="quick-valor-medio" onChange={(event) => updateValue('valor_medio', event.target.value)} step="any" type="number" value={values.valor_medio} />
-								</div>
-							</>}
+							{entity === 'fonte-renda' && (
+								<>
+									<div className={styles.field}>
+										<label htmlFor="quick-tempo">
+											Tempo
+										</label>
+										<input
+											id="quick-tempo"
+											onChange={(event) =>
+												updateValue(
+													'tempo',
+													event.target.value
+												)
+											}
+											type="text"
+											value={values.tempo}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-valor-medio">
+											Valor médio
+										</label>
+										<input
+											id="quick-valor-medio"
+											onChange={(event) =>
+												updateValue(
+													'valor_medio',
+													event.target.value
+												)
+											}
+											step="any"
+											type="number"
+											value={values.valor_medio}
+										/>
+									</div>
+								</>
+							)}
 
-							{entity === 'categoria' && <>
-								<div className={styles.field}>
-									<label htmlFor="quick-importancia">Importância (1 a 5) *</label>
-									<input id="quick-importancia" max="5" min="1" onChange={(event) => updateValue('importancia', event.target.value)} required step="1" type="number" value={values.importancia} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-tipo">Tipo *</label>
-									<select id="quick-tipo" onChange={(event) => updateValue('tipo_id', event.target.value)} required value={values.tipo_id}>
-										<option value="">Selecione</option>
-										{dependencies.tipos.map((tipo) => <option key={tipo.id} value={tipo.id}>{optionLabel(tipo)}</option>)}
-									</select>
-								</div>
-							</>}
+							{entity === 'categoria' && (
+								<>
+									<div className={styles.field}>
+										<label htmlFor="quick-importancia">
+											Importância (1 a 5) *
+										</label>
+										<input
+											id="quick-importancia"
+											max="5"
+											min="1"
+											onChange={(event) =>
+												updateValue(
+													'importancia',
+													event.target.value
+												)
+											}
+											required
+											step="1"
+											type="number"
+											value={values.importancia}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-tipo">
+											Tipo *
+										</label>
+										<select
+											id="quick-tipo"
+											onChange={(event) =>
+												updateValue(
+													'tipo_id',
+													event.target.value
+												)
+											}
+											required
+											value={values.tipo_id}
+										>
+											<option value="">Selecione</option>
+											{dependencies.tipos.map((tipo) => (
+												<option
+													key={tipo.id}
+													value={tipo.id}
+												>
+													{optionLabel(tipo)}
+												</option>
+											))}
+										</select>
+									</div>
+								</>
+							)}
 
-							{entity === 'renda' && <>
-								<div className={styles.field}>
-									<label htmlFor="quick-data">Data *</label>
-									<input id="quick-data" onChange={(event) => updateValue('data', event.target.value)} required type="date" value={values.data} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-valor-recebido">Valor recebido *</label>
-									<input id="quick-valor-recebido" onChange={(event) => updateValue('valor_recebido', event.target.value)} required step="any" type="number" value={values.valor_recebido} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-fonte">Fonte de renda *</label>
-									<select id="quick-fonte" onChange={(event) => updateValue('fonte_renda_id', event.target.value)} required value={values.fonte_renda_id}>
-										<option value="">Selecione</option>
-										{dependencies['fontes-renda'].map((fonte) => <option key={fonte.id} value={fonte.id}>{optionLabel(fonte)}</option>)}
-									</select>
-								</div>
-							</>}
+							{entity === 'renda' && (
+								<>
+									<div className={styles.field}>
+										<label htmlFor="quick-data">
+											Data *
+										</label>
+										<input
+											id="quick-data"
+											onChange={(event) =>
+												updateValue(
+													'data',
+													event.target.value
+												)
+											}
+											required
+											type="date"
+											value={values.data}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-valor-recebido">
+											Valor recebido *
+										</label>
+										<input
+											id="quick-valor-recebido"
+											onChange={(event) =>
+												updateValue(
+													'valor_recebido',
+													event.target.value
+												)
+											}
+											required
+											step="any"
+											type="number"
+											value={values.valor_recebido}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-fonte">
+											Fonte de renda *
+										</label>
+										<select
+											id="quick-fonte"
+											onChange={(event) =>
+												updateValue(
+													'fonte_renda_id',
+													event.target.value
+												)
+											}
+											required
+											value={values.fonte_renda_id}
+										>
+											<option value="">Selecione</option>
+											{dependencies['fontes-renda'].map(
+												(fonte) => (
+													<option
+														key={fonte.id}
+														value={fonte.id}
+													>
+														{optionLabel(fonte)}
+													</option>
+												)
+											)}
+										</select>
+									</div>
+								</>
+							)}
 
-							{entity === 'gasto-previsto' && <>
-								<div className={styles.field}>
-									<label htmlFor="quick-motivo">Motivo</label>
-									<input id="quick-motivo" onChange={(event) => updateValue('motivo', event.target.value)} type="text" value={values.motivo} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-mensal">Mensal *</label>
-									<select id="quick-mensal" onChange={(event) => setValues((current) => ({
-										...current,
-										mensal: event.target.value,
-										informar_valor_parcela: false,
-										gasto_recorrente: false,
-										parcelas_totais: '1',
-										valor_total: event.target.value === 'true'
-											? current.valor_total
-											: displayedGastoTotal(current),
-										valor_parcela: ''
-									}))} required value={values.mensal}>
-										<option value="false">Não</option>
-										<option value="true">Sim</option>
-									</select>
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-valor-fixo">Valor fixo</label>
-									<select id="quick-valor-fixo" onChange={(event) => updateValue('valor_fixo', event.target.value)} value={values.valor_fixo}>
-										<option value="false">Não</option>
-										<option value="true">Sim</option>
-									</select>
-								</div>
-								{monthly && <div className={styles.checkboxOptions}>
-									<label className={styles.inlineCheckbox}>
-										<input checked={values.informar_valor_parcela} onChange={(event) => changeGastoInstallmentEntry(setValues, event.target.checked)} type="checkbox" />
-										<span>Informar valor da parcela</span>
-									</label>
-									<label className={styles.inlineCheckbox}>
-										<input checked={values.gasto_recorrente} onChange={(event) => updateValue('gasto_recorrente', event.target.checked)} type="checkbox" />
-										<span>Gasto recorrente</span>
-									</label>
-								</div>}
-								{monthly && <div className={styles.field}>
-									<label htmlFor="quick-parcelas">Parcelas totais{!recurring && ' *'}</label>
-									{recurring ? (
-										<input disabled id="quick-parcelas" type="text" value="Sem limite" />
-									) : (
-										<input id="quick-parcelas" min="1" onChange={(event) => updateValue('parcelas_totais', event.target.value)} required step="1" type="number" value={values.parcelas_totais} />
+							{entity === 'gasto-previsto' && (
+								<>
+									<div className={styles.field}>
+										<label htmlFor="quick-motivo">
+											Motivo
+										</label>
+										<input
+											id="quick-motivo"
+											onChange={(event) =>
+												updateValue(
+													'motivo',
+													event.target.value
+												)
+											}
+											type="text"
+											value={values.motivo}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-mensal">
+											Mensal *
+										</label>
+										<select
+											id="quick-mensal"
+											onChange={(event) =>
+												setValues((current) => ({
+													...current,
+													mensal: event.target.value,
+													informar_valor_parcela: false,
+													gasto_recorrente: false,
+													parcelas_totais: '1',
+													valor_total:
+														event.target.value ===
+														'true'
+															? current.valor_total
+															: displayedGastoTotal(
+																	current
+																),
+													valor_parcela: ''
+												}))
+											}
+											required
+											value={values.mensal}
+										>
+											<option value="false">Não</option>
+											<option value="true">Sim</option>
+										</select>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-valor-fixo">
+											Valor fixo
+										</label>
+										<select
+											id="quick-valor-fixo"
+											onChange={(event) =>
+												updateValue(
+													'valor_fixo',
+													event.target.value
+												)
+											}
+											value={values.valor_fixo}
+										>
+											<option value="false">Não</option>
+											<option value="true">Sim</option>
+										</select>
+									</div>
+									{monthly && (
+										<div className={styles.checkboxOptions}>
+											<label
+												className={
+													styles.inlineCheckbox
+												}
+											>
+												<input
+													checked={
+														values.informar_valor_parcela
+													}
+													onChange={(event) =>
+														changeGastoInstallmentEntry(
+															setValues,
+															event.target.checked
+														)
+													}
+													type="checkbox"
+												/>
+												<span>
+													Informar valor da parcela
+												</span>
+											</label>
+											<label
+												className={
+													styles.inlineCheckbox
+												}
+											>
+												<input
+													checked={
+														values.gasto_recorrente
+													}
+													onChange={(event) =>
+														updateValue(
+															'gasto_recorrente',
+															event.target.checked
+														)
+													}
+													type="checkbox"
+												/>
+												<span>Gasto recorrente</span>
+											</label>
+										</div>
 									)}
-								</div>}
-								<div className={styles.field}>
-									<label htmlFor="quick-valor-total">Valor total *</label>
-									<input
-										disabled={enterInstallment}
-										id="quick-valor-total"
-										onChange={(event) => updateValue('valor_total', event.target.value)}
-										required={!enterInstallment}
-										step="any"
-										type="number"
-										value={displayedGastoTotal(values)}
-									/>
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-valor-parcela">
-										Valor da parcela{enterInstallment && ' *'}
-									</label>
-									<input
-										disabled={!enterInstallment}
-										id="quick-valor-parcela"
-										onChange={(event) => updateValue('valor_parcela', event.target.value)}
-										required={enterInstallment}
-										step="any"
-										type="number"
-										value={displayedGastoInstallment(values)}
-									/>
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-dia">Dia da cobrança no mês *</label>
-									<input id="quick-dia" max="31" min="1" onChange={(event) => updateValue('dia_cobranca_mes', event.target.value)} required step="1" type="number" value={values.dia_cobranca_mes} />
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-forma">Forma de pagamento *</label>
-									<select id="quick-forma" onChange={(event) => updateValue('forma_pagamento_id', event.target.value)} required value={values.forma_pagamento_id}>
-										<option value="">Selecione</option>
-										{dependencies['formas-pagamento'].map((forma) => <option key={forma.id} value={forma.id}>{optionLabel(forma)}</option>)}
-									</select>
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-tipo-gasto">Tipo</label>
-									<select id="quick-tipo-gasto" onChange={(event) => updateValue('tipo_id', event.target.value)} value={values.tipo_id}>
-										<option value="">Selecione</option>
-										{dependencies.tipos.map((tipo) => <option key={tipo.id} value={tipo.id}>{optionLabel(tipo)}</option>)}
-									</select>
-								</div>
-								<div className={styles.field}>
-									<label htmlFor="quick-finalizado">Finalizado *</label>
-									<select id="quick-finalizado" onChange={(event) => updateValue('finalizado', event.target.value)} required value={values.finalizado}>
-										<option value="false">Não</option>
-										<option value="true">Sim</option>
-									</select>
-								</div>
-							</>}
+									{monthly && (
+										<div className={styles.field}>
+											<label htmlFor="quick-parcelas">
+												Parcelas totais
+												{!recurring && ' *'}
+											</label>
+											{recurring ? (
+												<input
+													disabled
+													id="quick-parcelas"
+													type="text"
+													value="Sem limite"
+												/>
+											) : (
+												<input
+													id="quick-parcelas"
+													min="1"
+													onChange={(event) =>
+														updateValue(
+															'parcelas_totais',
+															event.target.value
+														)
+													}
+													required
+													step="1"
+													type="number"
+													value={
+														values.parcelas_totais
+													}
+												/>
+											)}
+										</div>
+									)}
+									<div className={styles.field}>
+										<label htmlFor="quick-valor-total">
+											Valor total *
+										</label>
+										<input
+											disabled={enterInstallment}
+											id="quick-valor-total"
+											onChange={(event) =>
+												updateValue(
+													'valor_total',
+													event.target.value
+												)
+											}
+											required={!enterInstallment}
+											step="any"
+											type="number"
+											value={displayedGastoTotal(values)}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-valor-parcela">
+											Valor da parcela
+											{enterInstallment && ' *'}
+										</label>
+										<input
+											disabled={!enterInstallment}
+											id="quick-valor-parcela"
+											onChange={(event) =>
+												updateValue(
+													'valor_parcela',
+													event.target.value
+												)
+											}
+											required={enterInstallment}
+											step="any"
+											type="number"
+											value={displayedGastoInstallment(
+												values
+											)}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-dia">
+											Dia da cobrança no mês *
+										</label>
+										<input
+											id="quick-dia"
+											max="31"
+											min="1"
+											onChange={(event) =>
+												updateValue(
+													'dia_cobranca_mes',
+													event.target.value
+												)
+											}
+											required
+											step="1"
+											type="number"
+											value={values.dia_cobranca_mes}
+										/>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-forma">
+											Forma de pagamento *
+										</label>
+										<select
+											id="quick-forma"
+											onChange={(event) =>
+												updateValue(
+													'forma_pagamento_id',
+													event.target.value
+												)
+											}
+											required
+											value={values.forma_pagamento_id}
+										>
+											<option value="">Selecione</option>
+											{dependencies[
+												'formas-pagamento'
+											].map((forma) => (
+												<option
+													key={forma.id}
+													value={forma.id}
+												>
+													{optionLabel(forma)}
+												</option>
+											))}
+										</select>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-tipo-gasto">
+											Tipo
+										</label>
+										<select
+											id="quick-tipo-gasto"
+											onChange={(event) =>
+												updateValue(
+													'tipo_id',
+													event.target.value
+												)
+											}
+											value={values.tipo_id}
+										>
+											<option value="">Selecione</option>
+											{dependencies.tipos.map((tipo) => (
+												<option
+													key={tipo.id}
+													value={tipo.id}
+												>
+													{optionLabel(tipo)}
+												</option>
+											))}
+										</select>
+									</div>
+									<div className={styles.field}>
+										<label htmlFor="quick-finalizado">
+											Finalizado *
+										</label>
+										<select
+											id="quick-finalizado"
+											onChange={(event) =>
+												updateValue(
+													'finalizado',
+													event.target.value
+												)
+											}
+											required
+											value={values.finalizado}
+										>
+											<option value="false">Não</option>
+											<option value="true">Sim</option>
+										</select>
+									</div>
+								</>
+							)}
 
-							{error && <p className={commonStyles.error} role="alert">{error}</p>}
+							{error && (
+								<p className={commonStyles.error} role="alert">
+									{error}
+								</p>
+							)}
 							<div className={styles.modalActions}>
-								<button className={styles.secondaryButton} onClick={() => setOpen(false)} type="button">Cancelar</button>
+								<button
+									className={styles.secondaryButton}
+									onClick={() => setOpen(false)}
+									type="button"
+								>
+									Cancelar
+								</button>
 								<button
 									className={commonStyles.primaryButton}
 									disabled={saving}

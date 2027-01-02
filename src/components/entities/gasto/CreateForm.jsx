@@ -40,10 +40,13 @@ export function CreateForm() {
 					throw new Error(
 						'Não foi possível carregar as opções relacionadas.'
 					);
-				return Promise.all(responses.map((response) => response.json()));
+				return Promise.all(
+					responses.map((response) => response.json())
+				);
 			})
 			.then(([previstos, formas, categorias, rendas]) => {
-				if (active) setOptions({ previstos, formas, categorias, rendas });
+				if (active)
+					setOptions({ previstos, formas, categorias, rendas });
 			})
 			.catch((reason) => {
 				if (active)
@@ -125,7 +128,9 @@ export function CreateForm() {
 					<label htmlFor="nome">Nome *</label>
 					<input
 						id="nome"
-						onChange={(event) => updateValue('nome', event.target.value)}
+						onChange={(event) =>
+							updateValue('nome', event.target.value)
+						}
 						required
 						type="text"
 						value={values.nome}
@@ -135,7 +140,9 @@ export function CreateForm() {
 					<label htmlFor="motivo">Motivo</label>
 					<input
 						id="motivo"
-						onChange={(event) => updateValue('motivo', event.target.value)}
+						onChange={(event) =>
+							updateValue('motivo', event.target.value)
+						}
 						type="text"
 						value={values.motivo}
 					/>
@@ -144,7 +151,9 @@ export function CreateForm() {
 					<label htmlFor="data">Data *</label>
 					<input
 						id="data"
-						onChange={(event) => updateValue('data', event.target.value)}
+						onChange={(event) =>
+							updateValue('data', event.target.value)
+						}
 						required
 						type="date"
 						value={values.data}
@@ -172,11 +181,15 @@ export function CreateForm() {
 						entity="gasto-previsto"
 						id="gasto_previsto_id"
 						label="Gasto previsto"
-						onChange={(value) => updateValue('gasto_previsto_id', value)}
-						onCreated={(row) => setOptions((current) => ({
-							...current,
-							previstos: [...current.previstos, row]
-						}))}
+						onChange={(value) =>
+							updateValue('gasto_previsto_id', value)
+						}
+						onCreated={(row) =>
+							setOptions((current) => ({
+								...current,
+								previstos: [...current.previstos, row]
+							}))
+						}
 						options={options.previstos}
 						value={values.gasto_previsto_id}
 					/>
@@ -185,11 +198,15 @@ export function CreateForm() {
 					entity="forma-pagamento"
 					id="forma_pagamento_id"
 					label="Forma de pagamento *"
-					onChange={(value) => updateValue('forma_pagamento_id', value)}
-					onCreated={(row) => setOptions((current) => ({
-						...current,
-						formas: [...current.formas, row]
-					}))}
+					onChange={(value) =>
+						updateValue('forma_pagamento_id', value)
+					}
+					onCreated={(row) =>
+						setOptions((current) => ({
+							...current,
+							formas: [...current.formas, row]
+						}))
+					}
 					options={options.formas}
 					required
 					value={values.forma_pagamento_id}
@@ -199,10 +216,12 @@ export function CreateForm() {
 					id="categoria_id"
 					label="Categoria *"
 					onChange={(value) => updateValue('categoria_id', value)}
-					onCreated={(row) => setOptions((current) => ({
-						...current,
-						categorias: [...current.categorias, row]
-					}))}
+					onCreated={(row) =>
+						setOptions((current) => ({
+							...current,
+							categorias: [...current.categorias, row]
+						}))
+					}
 					options={options.categorias}
 					required
 					value={values.categoria_id}
@@ -211,7 +230,9 @@ export function CreateForm() {
 					<label htmlFor="valor">Valor *</label>
 					<input
 						id="valor"
-						onChange={(event) => updateValue('valor', event.target.value)}
+						onChange={(event) =>
+							updateValue('valor', event.target.value)
+						}
 						required
 						step="any"
 						type="number"
@@ -223,10 +244,12 @@ export function CreateForm() {
 					id="renda_id"
 					label="Renda *"
 					onChange={(value) => updateValue('renda_id', value)}
-					onCreated={(row) => setOptions((current) => ({
-						...current,
-						rendas: [...current.rendas, row]
-					}))}
+					onCreated={(row) =>
+						setOptions((current) => ({
+							...current,
+							rendas: [...current.rendas, row]
+						}))
+					}
 					options={options.rendas}
 					required
 					value={values.renda_id}

@@ -39,7 +39,9 @@ export function List() {
 					fetch('/api/tipo')
 				]);
 				if (!formasResponse.ok || !tiposResponse.ok)
-					throw new Error('Não foi possível carregar os relacionamentos.');
+					throw new Error(
+						'Não foi possível carregar os relacionamentos.'
+					);
 				const [formas, tipos] = await Promise.all([
 					formasResponse.json(),
 					tiposResponse.json()
@@ -160,18 +162,28 @@ export function List() {
 									<td>{record.nome}</td>
 									<td>{showValue(record.motivo)}</td>
 									<td>{showCurrency(record.valor_total)}</td>
-									<td>{showCurrency(record.valor_pendente)}</td>
+									<td>
+										{showCurrency(record.valor_pendente)}
+									</td>
 									<td>{record.mensal ? 'Sim' : 'Não'}</td>
 									<td>{record.valor_fixo ? 'Sim' : 'Não'}</td>
 									<td>{showValue(record.parcelas_totais)}</td>
-									<td>{showValue(record.parcelas_pendentes)}</td>
-									<td>{showCurrency(record.valor_parcela)}</td>
-									<td>{showValue(record.dia_cobranca_mes)}</td>
+									<td>
+										{showValue(record.parcelas_pendentes)}
+									</td>
+									<td>
+										{showCurrency(record.valor_parcela)}
+									</td>
+									<td>
+										{showValue(record.dia_cobranca_mes)}
+									</td>
 									<td>
 										{formaNames[
 											Number(record.forma_pagamento_id)
 										] ??
-											showValue(record.forma_pagamento_id)}
+											showValue(
+												record.forma_pagamento_id
+											)}
 									</td>
 									<td>
 										{tipoNames[Number(record.tipo_id)] ??
@@ -186,7 +198,9 @@ export function List() {
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir

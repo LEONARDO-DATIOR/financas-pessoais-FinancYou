@@ -7,9 +7,9 @@ import styles from '../../shared/Lists.module.css';
 
 function showDate(value) {
 	if (value === null || value === undefined || value === '') return '—';
-	return new Date(`${String(value).slice(0, 10)}T12:00:00`).toLocaleDateString(
-		'pt-BR'
-	);
+	return new Date(
+		`${String(value).slice(0, 10)}T12:00:00`
+	).toLocaleDateString('pt-BR');
 }
 
 function showCurrency(value) {
@@ -36,7 +36,9 @@ export function List() {
 				const rows = await response.json();
 				const fontesResponse = await fetch('/api/fonte-renda');
 				if (!fontesResponse.ok)
-					throw new Error('Não foi possível carregar os relacionamentos.');
+					throw new Error(
+						'Não foi possível carregar os relacionamentos.'
+					);
 				const fontes = await fontesResponse.json();
 				if (active) {
 					setRecords(rows);
@@ -101,10 +103,7 @@ export function List() {
 						Gerencie seus registros financeiros.
 					</p>
 				</div>
-				<Link
-					className={commonStyles.primaryButton}
-					href="/renda/novo"
-				>
+				<Link className={commonStyles.primaryButton} href="/renda/novo">
 					Novo cadastro
 				</Link>
 			</header>
@@ -137,8 +136,12 @@ export function List() {
 								<tr key={record.id}>
 									<td>{record.nome}</td>
 									<td>{showDate(record.data)}</td>
-									<td>{showCurrency(record.valor_recebido)}</td>
-									<td>{showCurrency(record.valor_restante)}</td>
+									<td>
+										{showCurrency(record.valor_recebido)}
+									</td>
+									<td>
+										{showCurrency(record.valor_restante)}
+									</td>
 									<td>
 										{fonteNames[
 											Number(record.fonte_renda_id)
@@ -154,7 +157,9 @@ export function List() {
 										</Link>
 										<button
 											className={styles.textButton}
-											onClick={() => void remove(record.id)}
+											onClick={() =>
+												void remove(record.id)
+											}
 											type="button"
 										>
 											Excluir

@@ -8,6 +8,10 @@ const { hostname, port } = new URL(process.env.DATABASE_URL);
 const deadline = Date.now() + 60_000;
 
 function tentar() {
+	console.log(
+		'🟡 Aguardando PostgreSQL aceitar conexões em  -- ',
+		process.env.DATABASE_URL
+	);
 	const socket = net.connect({
 		host: hostname,
 		port: Number(port) || 5432

@@ -50,9 +50,7 @@ export function UpdateForm({ id }) {
 					parcelas_totais: String(record.parcelas_totais ?? 1),
 					valor_parcela: String(record.valor_parcela ?? ''),
 					dia_cobranca_mes: String(record.dia_cobranca_mes ?? ''),
-					forma_pagamento_id: String(
-						record.forma_pagamento_id ?? ''
-					),
+					forma_pagamento_id: String(record.forma_pagamento_id ?? ''),
 					tipo_id: String(record.tipo_id ?? ''),
 					finalizado: String(record.finalizado)
 				});
@@ -171,8 +169,7 @@ export function UpdateForm({ id }) {
 		setSaving(true);
 		const mensal = values.mensal === 'true';
 		const recurring = mensal && values.gasto_recorrente;
-		const enterInstallment =
-			mensal && values.informar_valor_parcela;
+		const enterInstallment = mensal && values.informar_valor_parcela;
 		try {
 			const response = await fetch(`/api/gasto-previsto/${id}`, {
 				method: 'PUT',
@@ -225,8 +222,7 @@ export function UpdateForm({ id }) {
 	const enterInstallment = mensal && values.informar_valor_parcela;
 	const recurring = mensal && values.gasto_recorrente;
 
-	if (loading)
-		return <p className={commonStyles.message}>Carregando...</p>;
+	if (loading) return <p className={commonStyles.message}>Carregando...</p>;
 
 	return (
 		<section>
@@ -237,7 +233,9 @@ export function UpdateForm({ id }) {
 					<label htmlFor="nome">Nome *</label>
 					<input
 						id="nome"
-						onChange={(event) => updateValue('nome', event.target.value)}
+						onChange={(event) =>
+							updateValue('nome', event.target.value)
+						}
 						required
 						type="text"
 						value={values.nome}
@@ -287,9 +285,7 @@ export function UpdateForm({ id }) {
 							<input
 								checked={values.informar_valor_parcela}
 								onChange={(event) =>
-									changeInstallmentEntry(
-										event.target.checked
-									)
+									changeInstallmentEntry(event.target.checked)
 								}
 								type="checkbox"
 							/>
@@ -391,8 +387,12 @@ export function UpdateForm({ id }) {
 					entity="forma-pagamento"
 					id="forma_pagamento_id"
 					label="Forma de pagamento *"
-					onChange={(value) => updateValue('forma_pagamento_id', value)}
-					onCreated={(forma) => setFormas((current) => [...current, forma])}
+					onChange={(value) =>
+						updateValue('forma_pagamento_id', value)
+					}
+					onCreated={(forma) =>
+						setFormas((current) => [...current, forma])
+					}
 					options={formas}
 					required
 					value={values.forma_pagamento_id}
@@ -402,7 +402,9 @@ export function UpdateForm({ id }) {
 					id="tipo_id"
 					label="Tipo"
 					onChange={(value) => updateValue('tipo_id', value)}
-					onCreated={(tipo) => setTipos((current) => [...current, tipo])}
+					onCreated={(tipo) =>
+						setTipos((current) => [...current, tipo])
+					}
 					options={tipos}
 					value={values.tipo_id}
 				/>
